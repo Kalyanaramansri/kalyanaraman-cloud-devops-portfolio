@@ -62,6 +62,7 @@ The included workflow publishes the site to GitHub Pages whenever `master` is up
 
 - GitHub: https://github.com/Kalyanaramansri
 - LinkedIn: https://www.linkedin.com/in/kalyanaraman-s-cloud
+- Email: kalyanaramansri6@gmail.com
 
 ## License
 
