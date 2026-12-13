@@ -37,10 +37,8 @@ AWS • Docker • Jenkins • Terraform • Linux • Git • GitHub • Python
 │   └── main.js                   # Animations, interactions and diagrams
 ├── assets/
 │   └── profile.webp              # Profile photo (400x400)
-├── resume/
-│   └── resume_kalyanaraman.pdf   # Linked from the "Download Resume" buttons
-└── .github/workflows/
-    └── deploy.yml                # Deploys to GitHub Pages on push to main
+└── resume/
+    └── resume_kalyanaraman.pdf   # Linked from the "Download Resume" buttons
 ```
 
 External libraries are loaded from CDNs with pinned versions: GSAP 3.12.5, Lenis 1.1.13 and Lucide 0.577.0 (the last release that includes the GitHub and LinkedIn brand icons).
@@ -56,7 +54,7 @@ python3 -m http.server 8000
 
 ## Deploy
 
-The included workflow publishes the site to GitHub Pages whenever `master` is updated. To turn it on, go to **Settings → Pages** in the repository and set **Source** to **GitHub Actions**. The site will then be available at `https://kalyanaramansri.github.io/kalyanaraman-cloud-devops-portfolio/`.
+The site is deployed on [Vercel](https://vercel.com), which rebuilds it automatically on every push to `master`. Since there is no build step, it can also be hosted on any static host (GitHub Pages, Netlify, S3 + CloudFront).
 
 ## Contact
 
