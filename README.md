@@ -1,33 +1,68 @@
 # Kalyanaraman S — Cloud & DevOps Portfolio
 
-A modern Cloud & DevOps portfolio showcasing AWS projects,
-cloud infrastructure, automation, and hands-on experience
-with Docker, Jenkins, Terraform, Linux, and related technologies.
+A single-page portfolio presented as a "living cloud infrastructure" command center. It showcases AWS projects, infrastructure as code, CI/CD pipelines and hands-on DevOps work.
 
-## 🚀 Highlights
+Built with plain HTML, CSS and JavaScript. There is no build step, so it can be hosted on any static host.
 
-- AWS Cloud & Infrastructure
-- Docker & Containerization
-- Jenkins & CI/CD
-- Terraform & Infrastructure as Code
-- Linux & Networking
-- Git & GitHub
-- Cloud Architecture Projects
+## Highlights
 
-## 🛠️ Technologies
+- AWS cloud and infrastructure
+- Docker and containerization
+- Jenkins and CI/CD
+- Terraform and infrastructure as code
+- Linux and networking
+- Git and GitHub
+
+## Featured projects
+
+| Project | Repository |
+| --- | --- |
+| AWS Employee Management Portal | [aws-employee-management-portal](https://github.com/Kalyanaramansri/aws-employee-management-portal) |
+| AWS Portfolio Project | [aws-portfolio-proj](https://github.com/Kalyanaramansri/aws-portfolio-proj) |
+| Product Comparison | [Product-Comparison](https://github.com/Kalyanaramansri/Product-Comparison) |
+| Web Technology Portfolio | [Portfolio-WebTech-Stack-](https://github.com/Kalyanaramansri/Portfolio-WebTech-Stack-) |
+
+## Technologies
 
 AWS • Docker • Jenkins • Terraform • Linux • Git • GitHub • Python • PHP
 
-## 🌐 Portfolio
+## Project structure
 
-[View My Portfolio](YOUR_LIVE_PORTFOLIO_URL)
+```
+.
+├── index.html                    # Page markup
+├── css/
+│   └── styles.css                # Design tokens and all styles
+├── js/
+│   └── main.js                   # Animations, interactions and diagrams
+├── assets/
+│   └── profile.webp              # Profile photo (400x400)
+├── resume/
+│   └── resume_kalyanaraman.pdf   # Linked from the "Download Resume" buttons
+└── .github/workflows/
+    └── deploy.yml                # Deploys to GitHub Pages on push to main
+```
 
-## 📬 Contact
+External libraries are loaded from CDNs with pinned versions: GSAP 3.12.5, Lenis 1.1.13 and Lucide 0.577.0 (the last release that includes the GitHub and LinkedIn brand icons).
+
+## Run locally
+
+Open `index.html` in a browser, or serve the folder:
+
+```bash
+python3 -m http.server 8000
+# then visit http://localhost:8000
+```
+
+## Deploy
+
+The included workflow publishes the site to GitHub Pages whenever `main` is updated. To turn it on, go to **Settings → Pages** in the repository and set **Source** to **GitHub Actions**. The site will then be available at `https://kalyanaramansri.github.io/kalyanaraman-cloud-devops-portfolio/`.
+
+## Contact
 
 - GitHub: https://github.com/Kalyanaramansri
 - LinkedIn: https://www.linkedin.com/in/kalyanaraman-s-cloud
-- Email: kalyanaramansri6@gmail.com
 
-## 📄 License
+## License
 
 This project is for personal portfolio and demonstration purposes.
