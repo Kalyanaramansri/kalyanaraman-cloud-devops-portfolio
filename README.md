@@ -56,7 +56,7 @@ python3 -m http.server 8000
 
 ## Deploy
 
-The included workflow publishes the site to GitHub Pages whenever `main` is updated. To turn it on, go to **Settings → Pages** in the repository and set **Source** to **GitHub Actions**. The site will then be available at `https://kalyanaramansri.github.io/kalyanaraman-cloud-devops-portfolio/`.
+The included workflow publishes the site to GitHub Pages whenever `master` is updated. To turn it on, go to **Settings → Pages** in the repository and set **Source** to **GitHub Actions**. The site will then be available at `https://kalyanaramansri.github.io/kalyanaraman-cloud-devops-portfolio/`.
 
 ## Contact
 
