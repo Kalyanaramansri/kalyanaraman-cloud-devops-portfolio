@@ -41,7 +41,7 @@ AWS • Docker • Jenkins • Terraform • Linux • Git • GitHub • Python
 ├── assets/
 │   └── profile.webp              # Profile photo (400x400)
 └── resume/
-    └── resume_kalyanaraman.pdf   # Linked from the "Download Resume" buttons
+    └── kalyanaraman_s_resume.pdf # Linked from the "View / Download Resume" buttons
 ```
 
 External libraries are loaded from CDNs with pinned versions: GSAP 3.12.5, Lenis 1.1.13 and Lucide 0.577.0 (the last release that includes the GitHub and LinkedIn brand icons).
