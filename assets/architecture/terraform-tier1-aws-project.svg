@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" role="img" aria-labelledby="title-tf desc-tf">
+  <title id="title-tf">Terraform AWS EC2 Provisioning Architecture</title>
+  <desc id="desc-tf">Developer uses Terraform CLI and the AWS Provider to provision and manage an Amazon EC2 instance through the init, validate, plan, apply, verify, and destroy lifecycle.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#030712"/>
+      <stop offset="100%" stop-color="#07111F"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#06B6D4"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FF9900"/>
+    </marker>
+    <style>
+      .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+      .disp { font-family: 'Space Grotesk', system-ui, sans-serif; }
+      .title { fill: #F3F4F6; font-size: 20px; font-weight: 700; }
+      .subtitle { fill: #9CA3AF; font-size: 11px; letter-spacing: 0.08em; }
+      .lbl { fill: #F3F4F6; font-size: 12px; font-weight: 600; text-anchor: middle; }
+      .sub { fill: #9CA3AF; font-size: 9.5px; text-anchor: middle; }
+      .node { fill: #07111F; stroke-width: 1.8; }
+      .step { fill: rgba(139,92,246,0.08); stroke: rgba(139,92,246,0.4); stroke-width: 1.2; }
+    </style>
+  </defs>
+
+  <rect width="920" height="480" rx="16" fill="url(#bg)"/>
+  <g stroke="rgba(255,255,255,0.03)" stroke-width="1">
+    <path d="M0 96 H920 M0 192 H920 M0 288 H920 M0 384 H920 M153 0 V480 M306 0 V480 M460 0 V480 M613 0 V480 M766 0 V480"/>
+  </g>
+
+  <!-- Header -->
+  <text x="40" y="46" class="disp title">AWS Infrastructure Provisioning — Terraform</text>
+  <text x="40" y="66" class="mono subtitle">FOUNDATIONAL IaC  //  HCL CONFIGURATION &amp; AUTOMATED EC2 LIFECYCLE</text>
+  <rect x="756" y="28" width="124" height="26" rx="13" fill="rgba(6,182,212,0.1)" stroke="rgba(6,182,212,0.35)"/>
+  <circle cx="774" cy="41" r="4" fill="#06B6D4"/>
+  <text x="826" y="45" class="mono" font-size="10" fill="#06B6D4" text-anchor="middle">IAC ACTIVE</text>
+
+  <!-- Provisioning Connectors -->
+  <line x1="184" y1="186" x2="220" y2="186" stroke="#06B6D4" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <line x1="364" y1="186" x2="400" y2="186" stroke="#8B5CF6" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <line x1="544" y1="186" x2="580" y2="186" stroke="#FF9900" stroke-width="2" marker-end="url(#arrowOrange)"/>
+  <line x1="724" y1="186" x2="758" y2="186" stroke="#FF9900" stroke-width="2" marker-end="url(#arrowOrange)"/>
+
+  <!-- AWS Box -->
+  <rect x="564" y="122" width="322" height="128" rx="12" fill="rgba(255,153,0,0.03)" stroke="rgba(255,153,0,0.38)" stroke-dasharray="6 5"/>
+  <text x="582" y="142" class="mono" font-size="10" font-weight="600" fill="#FF9900" letter-spacing="0.08em">AWS CLOUD INFRASTRUCTURE</text>
+
+  <!-- Main Nodes -->
+  <rect x="40" y="152" width="144" height="68" rx="10" class="node" stroke="#06B6D4"/>
+  <text x="112" y="183" class="disp lbl">Developer</text>
+  <text x="112" y="201" class="mono sub">HCL Config Files</text>
+
+  <rect x="222" y="152" width="142" height="68" rx="10" class="node" stroke="#8B5CF6"/>
+  <text x="293" y="183" class="disp lbl">Terraform CLI</text>
+  <text x="293" y="201" class="mono sub">init / plan / apply</text>
+
+  <rect x="402" y="152" width="142" height="68" rx="10" class="node" stroke="#3B82F6"/>
+  <text x="473" y="183" class="disp lbl">AWS Provider</text>
+  <text x="473" y="201" class="mono sub">API Translation</text>
+
+  <rect x="582" y="158" width="142" height="62" rx="10" class="node" stroke="#FF9900"/>
+  <text x="653" y="186" class="disp lbl">AWS Region</text>
+  <text x="653" y="203" class="mono sub">Resource State</text>
+
+  <rect x="760" y="158" width="110" height="62" rx="10" fill="rgba(16,185,129,0.08)" stroke="#10B981" stroke-width="1.8"/>
+  <text x="815" y="186" class="disp lbl" fill="#10B981">EC2 Instance</text>
+  <text x="815" y="203" class="mono sub">Compute Node</text>
+
+  <!-- Lifecycle Zone -->
+  <rect x="40" y="294" width="846" height="122" rx="12" fill="rgba(255,255,255,0.015)" stroke="rgba(255,255,255,0.08)"/>
+  <text x="58" y="318" class="mono" font-size="10" font-weight="600" fill="#06B6D4" letter-spacing="0.08em">TERRAFORM PROVISIONING LIFECYCLE</text>
+
+  <!-- 6 lifecycle pills -->
+  <g>
+    <rect x="58" y="338" width="118" height="48" rx="8" class="step"/>
+    <text x="117" y="366" class="mono" font-size="10.5" fill="#F3F4F6" text-anchor="middle">terraform init</text>
+
+    <line x1="176" y1="362" x2="194" y2="362" stroke="#06B6D4" stroke-width="1.5" marker-end="url(#arrowCyan)"/>
+
+    <rect x="196" y="338" width="132" height="48" rx="8" class="step"/>
+    <text x="262" y="366" class="mono" font-size="10.5" fill="#F3F4F6" text-anchor="middle">validate</text>
+
+    <line x1="328" y1="362" x2="346" y2="362" stroke="#06B6D4" stroke-width="1.5" marker-end="url(#arrowCyan)"/>
+
+    <rect x="348" y="338" width="118" height="48" rx="8" class="step"/>
+    <text x="407" y="366" class="mono" font-size="10.5" fill="#F3F4F6" text-anchor="middle">plan</text>
+
+    <line x1="466" y1="362" x2="484" y2="362" stroke="#06B6D4" stroke-width="1.5" marker-end="url(#arrowCyan)"/>
+
+    <rect x="486" y="338" width="118" height="48" rx="8" fill="rgba(16,185,129,0.1)" stroke="#10B981" stroke-width="1.4"/>
+    <text x="545" y="366" class="mono" font-size="10.5" fill="#10B981" text-anchor="middle">apply</text>
+
+    <line x1="604" y1="362" x2="622" y2="362" stroke="#06B6D4" stroke-width="1.5" marker-end="url(#arrowCyan)"/>
+
+    <rect x="624" y="338" width="112" height="48" rx="8" fill="rgba(59,130,246,0.1)" stroke="#3B82F6" stroke-width="1.4"/>
+    <text x="680" y="366" class="mono" font-size="10.5" fill="#F3F4F6" text-anchor="middle">verify EC2</text>
+
+    <line x1="736" y1="362" x2="754" y2="362" stroke="#FF9900" stroke-width="1.5" marker-end="url(#arrowOrange)"/>
+
+    <rect x="756" y="338" width="112" height="48" rx="8" fill="rgba(255,153,0,0.08)" stroke="#FF9900" stroke-width="1.4"/>
+    <text x="812" y="366" class="mono" font-size="10.5" fill="#FF9900" text-anchor="middle">destroy</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="40" y="454" class="mono" font-size="10" fill="#4B5563">github.com/Kalyanaramansri/terraform-tier1-aws-project</text>
+  <text x="880" y="454" class="mono" font-size="10" fill="#4B5563" text-anchor="end">STACK: AWS • TERRAFORM • HCL • EC2 • GIT • LINUX</text>
+</svg>

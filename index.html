@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Kalyanaraman S — Cloud & DevOps Engineer specializing in AWS architecture, infrastructure automation, and scalable cloud-native systems.">
-<meta name="keywords" content="Kalyanaraman, Cloud Engineer, DevOps, AWS, Terraform, Docker, Kubernetes, CI/CD, Living Cloud Infrastructure">
+<meta name="description" content="Kalyanaraman S — Cloud & DevOps Engineer building highly available AWS architectures, Terraform-driven infrastructure and automated CI/CD pipelines.">
+<meta name="keywords" content="Kalyanaraman, Cloud Engineer, DevOps, AWS, Terraform, Docker, Jenkins, CI/CD, Linux, Tiruchirappalli">
 <meta name="author" content="Kalyanaraman S">
+<meta name="geo.placename" content="Tiruchirappalli, Tamil Nadu, India">
 <meta property="og:title" content="Kalyanaraman S — Living Cloud Infrastructure Portfolio">
-<meta property="og:description" content="A cinematic cloud infrastructure command center displaying production-grade architectures and automated CI/CD pipelines.">
+<meta property="og:description" content="Cloud & DevOps Engineer building highly available AWS architectures, Terraform-driven infrastructure and automated CI/CD pipelines.">
 <meta property="og:type" content="website">
 <title>Kalyanaraman S — Living Cloud Infrastructure</title>
 
@@ -45,23 +46,39 @@
     <span style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--violet));display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;font-size:13px;color:#fff">KS</span>
     <span class="font-display" style="font-weight:600;font-size:14px;color:#fff">Kalyanaraman S</span>
   </a>
-  <div class="hamburger" id="hamburger" onclick="toggleDrawer()"><span></span><span></span><span></span></div>
+  <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-panel" onclick="toggleDrawer()"><span></span><span></span><span></span></button>
 </header>
 <div id="mobile-drawer" onclick="if(event.target===this)toggleDrawer()">
-  <nav id="mobile-panel">
-    <a href="#about" onclick="toggleDrawer()"><i data-lucide="user"></i>About</a>
-    <a href="#skills" onclick="toggleDrawer()"><i data-lucide="layout-grid"></i>Skills</a>
-    <a href="#projects" onclick="toggleDrawer()"><i data-lucide="layers"></i>Projects</a>
-    <a href="#architecture" onclick="toggleDrawer()"><i data-lucide="git-branch"></i>Architecture</a>
-    <a href="#pipeline" onclick="toggleDrawer()"><i data-lucide="workflow"></i>Pipeline</a>
-    <a href="#journey" onclick="toggleDrawer()"><i data-lucide="milestone"></i>Journey</a>
-    <a href="#certifications" onclick="toggleDrawer()"><i data-lucide="award"></i>Certifications</a>
-    <a href="#github" onclick="toggleDrawer()"><i data-lucide="github"></i>GitHub</a>
-    <a href="#contact" onclick="toggleDrawer()"><i data-lucide="mail"></i>Contact</a>
+  <nav id="mobile-panel" aria-label="Mobile navigation">
+    <a href="#about" data-sec="about" onclick="toggleDrawer()"><i data-lucide="user"></i>About</a>
+    <a href="#skills" data-sec="skills" onclick="toggleDrawer()"><i data-lucide="layout-grid"></i>Skills</a>
+    <a href="#projects" data-sec="projects" onclick="toggleDrawer()"><i data-lucide="layers"></i>Projects</a>
+    <a href="#architecture" data-sec="architecture" onclick="toggleDrawer()"><i data-lucide="git-branch"></i>Architecture</a>
+    <a href="#pipeline" data-sec="pipeline" onclick="toggleDrawer()"><i data-lucide="workflow"></i>Pipeline</a>
+    <a href="#journey" data-sec="journey" onclick="toggleDrawer()"><i data-lucide="milestone"></i>Journey</a>
+    <a href="#contact" data-sec="contact" onclick="toggleDrawer()"><i data-lucide="mail"></i>Contact</a>
+    <div class="nav-more" data-more-group>
+      <button type="button" class="nav-more-toggle" aria-expanded="false" aria-controls="mobile-more-menu">
+        <span class="nav-more-label"><i data-lucide="ellipsis"></i>More</span>
+        <i data-lucide="chevron-down" class="nav-more-chevron"></i>
+      </button>
+      <div class="nav-more-menu" id="mobile-more-menu" hidden>
+        <a href="#certifications" data-sec="certifications" onclick="toggleDrawer()"><i data-lucide="award"></i>Certifications</a>
+        <a href="#github" data-sec="github" onclick="toggleDrawer()"><i data-lucide="github"></i>GitHub</a>
+      </div>
+    </div>
+    <div class="mobile-resume-actions">
+      <button type="button" class="btn btn-primary ripple" data-open-resume onclick="toggleDrawer()">
+        <i data-lucide="file-text" style="width:14px;height:14px"></i> View Resume
+      </button>
+      <a href="resume/resume_kalyanaraman.pdf" download="Kalyanaraman_S_Resume.pdf" class="btn btn-ghost ripple">
+        <i data-lucide="download" style="width:14px;height:14px"></i> Download
+      </a>
+    </div>
     <div style="display:flex;gap:10px;margin-top:20px">
-      <a href="https://github.com/Kalyanaramansri" target="_blank" rel="noopener" class="icon-btn"><i data-lucide="github"></i></a>
-      <a href="https://www.linkedin.com/in/kalyanaraman-s-cloud" target="_blank" rel="noopener" class="icon-btn"><i data-lucide="linkedin"></i></a>
-      <a href="mailto:kalyanaramansri6@gmail.com" class="icon-btn"><i data-lucide="mail"></i></a>
+      <a href="https://github.com/Kalyanaramansri" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub"><i data-lucide="github"></i></a>
+      <a href="https://www.linkedin.com/in/kalyanaraman-s-cloud" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+      <a href="mailto:kalyanaramansanthanraj@gmail.com" class="icon-btn" aria-label="Email"><i data-lucide="mail"></i></a>
     </div>
   </nav>
 </div>
@@ -71,7 +88,7 @@
   <div style="text-align:center">
     <div class="avatar-wrap">
       <div class="avatar-fallback">KS</div>
-      <img src="assets/profile.webp" alt="Kalyanaraman S" onerror="this.remove()">
+      <img src="assets/profile.webp" alt="Kalyanaraman S" width="100" height="100" decoding="async" onerror="this.remove()">
     </div>
     <h1 class="font-display" style="font-size:18px;font-weight:600;margin:16px 0 2px;color:#fff">Kalyanaraman S</h1>
     <div class="profile-role-badge" aria-label="Cloud and DevOps Engineer">
@@ -82,24 +99,30 @@
       </div>
     </div>
     <p class="text-muted" style="font-size:13px;margin:12px 0;line-height:1.6">
-      Designing scalable AWS architectures and automating deployments for reliable, cloud-native systems.
+      Building highly available AWS architectures, Terraform-driven infrastructure and automated CI/CD pipelines.
     </p>
     <div class="side-status"><span class="pulse-dot"></span>SYS.STATUS: NORMAL</div>
 
-    <a href="resume/resume_kalyanaraman.pdf" download class="btn btn-primary ripple magnetic" style="width:100%;justify-content:center;margin-top:20px">
-      <i data-lucide="download" style="width:14px;height:14px"></i> Download Resume
-    </a>
+    <div class="side-resume-actions">
+      <button type="button" class="btn btn-primary ripple magnetic" data-open-resume aria-haspopup="dialog" aria-controls="resume-modal" style="flex:1;justify-content:center">
+        <i data-lucide="file-text" style="width:14px;height:14px"></i> Resume
+      </button>
+      <a href="resume/resume_kalyanaraman.pdf" download="Kalyanaraman_S_Resume.pdf" class="icon-btn tooltip-trigger" aria-label="Download Resume" title="Download Resume">
+        <i data-lucide="download" style="width:15px;height:15px"></i>
+        <span class="tooltip">Download PDF</span>
+      </a>
+    </div>
     
     <div class="side-socials">
-      <a href="https://github.com/Kalyanaramansri" target="_blank" rel="noopener" class="icon-btn tooltip-trigger" aria-label="GitHub" title="GitHub">
+      <a href="https://github.com/Kalyanaramansri" target="_blank" rel="noopener noreferrer" class="icon-btn tooltip-trigger" aria-label="GitHub" title="GitHub">
         <span class="custom-brand-icon" style="-webkit-mask-image: url('https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/github.svg'); mask-image: url('https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/github.svg'); width: 15px; height: 15px;"></span>
         <span class="tooltip">GitHub</span>
       </a>
-      <a href="https://www.linkedin.com/in/kalyanaraman-s-cloud" target="_blank" rel="noopener" class="icon-btn tooltip-trigger" aria-label="LinkedIn" title="LinkedIn">
+      <a href="https://www.linkedin.com/in/kalyanaraman-s-cloud" target="_blank" rel="noopener noreferrer" class="icon-btn tooltip-trigger" aria-label="LinkedIn" title="LinkedIn">
         <span class="custom-brand-icon" style="-webkit-mask-image: url('https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/linkedin.svg'); mask-image: url('https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/linkedin.svg'); width: 15px; height: 15px;"></span>
         <span class="tooltip">LinkedIn</span>
       </a>
-      <a href="mailto:kalyanaramansri6@gmail.com" class="icon-btn tooltip-trigger" aria-label="Email" title="Email">
+      <a href="mailto:kalyanaramansanthanraj@gmail.com" class="icon-btn tooltip-trigger" aria-label="Email" title="Email">
         <i data-lucide="mail" style="width:15px;height:15px"></i>
         <span class="tooltip">Email</span>
       </a>
@@ -110,7 +133,7 @@
     </div>
   </div>
 
-  <nav class="snav" id="sidebar-nav">
+  <nav class="snav" id="sidebar-nav" aria-label="Primary navigation">
     <div class="snav-indicator" id="snav-indicator"></div>
     <a href="#about" data-sec="about"><i data-lucide="user"></i>About</a>
     <a href="#skills" data-sec="skills"><i data-lucide="layout-grid"></i>Skills</a>
@@ -118,14 +141,22 @@
     <a href="#architecture" data-sec="architecture"><i data-lucide="git-branch"></i>Architecture</a>
     <a href="#pipeline" data-sec="pipeline"><i data-lucide="workflow"></i>Pipeline</a>
     <a href="#journey" data-sec="journey"><i data-lucide="milestone"></i>Journey</a>
-    <a href="#certifications" data-sec="certifications"><i data-lucide="award"></i>Certifications</a>
-    <a href="#github" data-sec="github"><span class="custom-brand-icon" aria-hidden="true" style="-webkit-mask-image: url('https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/github.svg'); mask-image: url('https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/github.svg');"></span>GitHub</a>
     <a href="#contact" data-sec="contact"><i data-lucide="mail"></i>Contact</a>
+    <div class="nav-more" data-more-group>
+      <button type="button" class="nav-more-toggle" data-sec-group="certifications,github" aria-expanded="false" aria-controls="sidebar-more-menu">
+        <span class="nav-more-label"><i data-lucide="ellipsis"></i>More</span>
+        <i data-lucide="chevron-down" class="nav-more-chevron"></i>
+      </button>
+      <div class="nav-more-menu" id="sidebar-more-menu" hidden>
+        <a href="#certifications" data-sec="certifications"><i data-lucide="award"></i>Certifications</a>
+        <a href="#github" data-sec="github"><span class="custom-brand-icon" aria-hidden="true" style="-webkit-mask-image: url('https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/github.svg'); mask-image: url('https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/github.svg');"></span>GitHub</a>
+      </div>
+    </div>
   </nav>
 
-  <div style="margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;font-family:'JetBrains Mono';font-size:10px;color:var(--muted2)">
-    <span>© 2026 Kalyanaraman</span>
-    <span>Chennai, IN</span>
+  <div class="sidebar-footer font-mono">
+    <span>© 2026 Kalyanaraman S</span>
+    <span>Tiruchirappalli, Tamil Nadu, India</span>
   </div>
 </aside>
 
@@ -174,23 +205,29 @@
     </svg>
 
     <div class="wrap" style="position:relative;z-index:1">
-      <div class="hero-badge rv"><span class="pulse-dot"></span>SYS.STATUS: OPERATIONAL</div>
+      <div class="hero-badges rv">
+        <div class="hero-badge"><span class="pulse-dot"></span>SYS.STATUS: OPERATIONAL</div>
+        <div class="hero-badge hero-badge-open"><span class="pulse-dot"></span>Open to work</div>
+      </div>
       <h2 class="hero-h1 rv">Building infrastructure that <br><span class="grad-text">scales, adapts, and delivers.</span></h2>
       
-      <div class="hero-role-label"><span>AWS Cloud Engineer</span></div>
+      <div class="hero-role-label" aria-label="AWS Architect • Terraform • Docker • CI/CD • Linux">
+        <span id="hero-role-swap">AWS Architect</span>
+        <span class="hero-role-stack" aria-hidden="true">• Terraform • Docker • CI/CD • Linux</span>
+      </div>
       
       <p class="hero-p rv">
-        I'm Kalyanaraman — a Cloud &amp; DevOps engineer designing highly available AWS architectures,
-        automating deployments, and shipping production-grade cloud-native systems.
+        Cloud &amp; DevOps Engineer building highly available AWS architectures, Terraform-driven infrastructure and automated CI/CD pipelines.
       </p>
       
       <div class="hero-ctas rv">
-        <a href="resume/resume_kalyanaraman.pdf" download class="btn btn-primary ripple magnetic"><i data-lucide="download" style="width:14px;height:14px"></i>Download Resume</a>
+        <button type="button" class="btn btn-primary ripple magnetic" data-open-resume aria-haspopup="dialog" aria-controls="resume-modal"><i data-lucide="file-text" style="width:14px;height:14px"></i>View Resume</button>
+        <a href="resume/resume_kalyanaraman.pdf" download="Kalyanaraman_S_Resume.pdf" class="btn btn-ghost ripple magnetic"><i data-lucide="download" style="width:14px;height:14px"></i>Download Resume</a>
         <a href="#projects" class="btn btn-ghost ripple magnetic">View Infrastructure <i data-lucide="arrow-right" style="width:14px;height:14px"></i></a>
       </div>
       
       <div class="hero-stats rv">
-        <div><div class="hero-stat-num" data-count="4">0</div><div class="hero-stat-label">Cloud Projects</div></div>
+        <div><div class="hero-stat-num" data-count="7">0</div><div class="hero-stat-label">Cloud Projects</div></div>
         <div><div class="hero-stat-num" data-count="6">0</div><div class="hero-stat-label">Certifications</div></div>
         <div><div class="hero-stat-num" data-count="10">0</div><div class="hero-stat-label">AWS Services Used</div></div>
       </div>
@@ -204,14 +241,8 @@
       <h2 class="sec-h rv">Architectural Mindset</h2>
       <div class="about-grid">
         <div class="about-copy rv">
-          <p>I'm a Cloud Computing enthusiast pursuing my Integrated M.Tech in Computer Science &amp; Engineering,
-            focused on AWS infrastructure, automation, and DevOps practice. I care about systems that behave
-            predictably under load and scale without needing constant attention.</p>
-          <p>My journey started building full-stack applications with <span class="hl">PHP, Flask, and MySQL</span>.
-            Curiosity about system internals pulled me toward Linux administration, container orchestration with
-            <span class="hl">Docker</span>, and infrastructure as code with <span class="hl">Terraform</span>.</p>
-          <p>I design every project with a production mindset — mapping request routing, configuring private
-            subnets, applying least-privilege IAM policies, and monitoring systems end to end.</p>
+          <p>I'm a Cloud &amp; DevOps engineer and Integrated M.Tech (CSE) student who designs and deploys production-style <span class="hl">AWS systems</span>: load-balanced multi-AZ apps, CDN-delivered static sites and containerised CI/CD pipelines. I care about systems that stay up under load and don't need constant attention.</p>
+          <p>I started with full-stack apps in <span class="hl">PHP, Flask and MySQL</span>, then moved into Linux administration, <span class="hl">Docker</span> and infrastructure as code with <span class="hl">Terraform</span>. Every project I build follows a production mindset: private subnets, least-privilege IAM, health checks and monitoring.</p>
           <div class="about-tags">
             <span class="tech-tag">Cloud Native Architecture</span>
             <span class="tech-tag">Automation &amp; CI/CD</span>
@@ -227,9 +258,9 @@
           </div>
           <div class="profile-row"><span class="k"><i data-lucide="graduation-cap"></i>University</span><span class="v">Bharathidasan University, Trichy</span></div>
           <div class="profile-row"><span class="k"><i data-lucide="book-open"></i>Degree</span><span class="v">Integrated M.Tech (CS)</span></div>
-          <div class="profile-row"><span class="k"><i data-lucide="map-pin"></i>Location</span><span class="v">Tamil Nadu, India</span></div>
+          <div class="profile-row"><span class="k"><i data-lucide="map-pin"></i>Location</span><span class="v">Tiruchirappalli, Tamil Nadu, India</span></div>
           <div class="profile-row"><span class="k"><i data-lucide="cog"></i>Core Focus</span><span class="v">Cloud Infrastructure &amp; DevOps</span></div>
-          <div class="profile-row"><span class="k"><i data-lucide="briefcase"></i>Availability</span><span class="v text-green" style="font-weight:600">Open to Opportunities</span></div>
+          <div class="profile-row"><span class="k"><i data-lucide="briefcase"></i>Availability</span><span class="v text-green" style="font-weight:600">Open to Cloud / DevOps Engineer roles &amp; internships</span></div>
         </div>
       </div>
     </div>
@@ -354,6 +385,195 @@
       <p class="sec-sub rv">Production-style cloud architectures mapped and running. Select repository links to inspect infrastructure definitions and codebase details.</p>
       
       <div class="proj-list">
+        <!-- Project A: Jenkins GitHub Webhook CI/CD -->
+        <div class="glass-panel proj-card rv-scale">
+          <div class="proj-grid">
+            <div>
+              <div class="proj-head">
+                <h3 class="proj-title font-display">Jenkins GitHub Webhook CI/CD</h3>
+                <span class="status-pill status-live">Healthy</span>
+              </div>
+              <p class="proj-desc">
+                GitHub webhook integration with Jenkins for automated CI/CD pipeline triggering — turning every git push into an automated build and status check cycle. Supporting AWS infrastructure (VPC, multi-AZ subnets, and EC2) is provisioned with Terraform.
+              </p>
+              <div class="proj-metrics">
+                <div><span class="lbl">COMPUTE</span><span class="val">Jenkins on EC2</span></div>
+                <div><span class="lbl">ROUTING</span><span class="val">GitHub Webhook</span></div>
+                <div><span class="lbl">STACK</span><span class="val">Terraform + VPC</span></div>
+              </div>
+              <div class="proj-tags">
+                <span class="tech-tag">Jenkins</span>
+                <span class="tech-tag">GitHub Webhooks</span>
+                <span class="tech-tag">Terraform</span>
+                <span class="tech-tag">AWS EC2</span>
+                <span class="tech-tag">Multi-AZ VPC</span>
+                <span class="tech-tag">CI/CD Pipeline</span>
+              </div>
+              <div class="proj-actions">
+                <a href="https://github.com/Kalyanaramansri/jenkins-github-webhook-cicd" target="_blank" rel="noopener noreferrer" class="btn btn-ghost ripple magnetic">
+                  <i data-lucide="github" style="width:14px;height:14px"></i> View Repository
+                </a>
+                <button type="button" class="btn btn-ghost btn-arch ripple magnetic" data-view-arch="jenkins">
+                  <i data-lucide="git-branch" style="width:14px;height:14px"></i> View Architecture
+                </button>
+              </div>
+            </div>
+            <div class="proj-diagram-panel">
+              <svg class="proj-diagram-svg" viewBox="0 0 320 200" aria-label="DEV to GitHub to Jenkins to Build flow diagram">
+                <path id="pa-path" d="M 32 100 L 288 100" fill="none" stroke="rgba(6, 182, 212, 0.25)" stroke-width="1.5" />
+                <circle cx="32" cy="100" r="15" fill="var(--bg-dark)" stroke="var(--cyan)" stroke-width="2" class="node-circle" />
+                <text x="32" y="103" font-family="var(--font-mono)" font-size="6.5" fill="var(--ink)" text-anchor="middle" class="node-text">DEV</text>
+
+                <circle cx="96" cy="100" r="15" fill="var(--bg-dark)" stroke="var(--blue)" stroke-width="2" class="node-circle" />
+                <text x="96" y="103" font-family="var(--font-mono)" font-size="6" fill="var(--ink)" text-anchor="middle" class="node-text">GITHUB</text>
+
+                <rect x="139" y="84" width="42" height="32" rx="4" fill="var(--bg-dark)" stroke="var(--cyan)" stroke-width="2" class="node-rect" />
+                <text x="160" y="103" font-family="var(--font-mono)" font-size="6" fill="var(--ink)" text-anchor="middle" class="node-text">HOOK</text>
+
+                <rect x="203" y="84" width="46" height="32" rx="4" fill="var(--bg-dark)" stroke="var(--violet)" stroke-width="2" class="node-rect" />
+                <text x="226" y="103" font-family="var(--font-mono)" font-size="6" fill="var(--ink)" text-anchor="middle" class="node-text">JENKINS</text>
+
+                <circle cx="288" cy="100" r="15" fill="var(--bg-dark)" stroke="var(--green)" stroke-width="2" class="node-circle" />
+                <text x="288" y="103" font-family="var(--font-mono)" font-size="6.2" fill="var(--ink)" text-anchor="middle" class="node-text">BUILD</text>
+
+                <circle r="3" fill="var(--green)" class="proj-packet">
+                  <animateMotion dur="3.6s" repeatCount="indefinite" path="M 32 100 L 288 100" />
+                </circle>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project B: AWS ECS Fargate Production CI/CD -->
+        <div class="glass-panel proj-card rv-scale">
+          <div class="proj-grid">
+            <div>
+              <div class="proj-head">
+                <h3 class="proj-title font-display">AWS ECS Fargate Production CI/CD</h3>
+                <span class="status-pill status-live">Active Deployment</span>
+              </div>
+              <p class="proj-desc">
+                Production-style AWS ECS Fargate deployment powered by Terraform, GitHub Actions, keyless OIDC authentication, Amazon ECR, CloudWatch Logs, and autoscaling. Runs a containerized Flask app with a <code>/health</code> endpoint behind an Application Load Balancer in a multi-AZ VPC.
+              </p>
+              <div class="proj-metrics">
+                <div><span class="lbl">COMPUTE</span><span class="val">ECS Fargate</span></div>
+                <div><span class="lbl">ROUTING</span><span class="val">ALB + Private VPC</span></div>
+                <div><span class="lbl">STACK</span><span class="val">OIDC + ECR + Flask</span></div>
+              </div>
+              <div class="proj-tags">
+                <span class="tech-tag">AWS ECS Fargate</span>
+                <span class="tech-tag">Terraform</span>
+                <span class="tech-tag">GitHub Actions</span>
+                <span class="tech-tag">OIDC / IAM</span>
+                <span class="tech-tag">Amazon ECR</span>
+                <span class="tech-tag">Docker</span>
+                <span class="tech-tag">ALB</span>
+                <span class="tech-tag">CloudWatch</span>
+                <span class="tech-tag">Python Flask</span>
+              </div>
+              <div class="proj-actions">
+                <a href="https://github.com/Kalyanaramansri/aws-ecs-production-cicd" target="_blank" rel="noopener noreferrer" class="btn btn-ghost ripple magnetic">
+                  <i data-lucide="github" style="width:14px;height:14px"></i> View Repository
+                </a>
+                <button type="button" class="btn btn-ghost btn-arch ripple magnetic" data-view-arch="ecs">
+                  <i data-lucide="git-branch" style="width:14px;height:14px"></i> View Architecture
+                </button>
+              </div>
+            </div>
+            <div class="proj-diagram-panel">
+              <svg class="proj-diagram-svg" viewBox="0 0 320 200" aria-label="GitHub Actions to OIDC to ECR to ECS Fargate to ALB flow diagram">
+                <path id="pb-path-a" d="M 32 76 L 116 76 L 200 76 L 284 76" fill="none" stroke="rgba(6, 182, 212, 0.25)" stroke-width="1.5" />
+                <path id="pb-path-b" d="M 284 76 L 284 136 L 160 136 L 60 136" fill="none" stroke="rgba(255, 153, 0, 0.25)" stroke-width="1.5" />
+
+                <circle cx="32" cy="76" r="15" fill="var(--bg-dark)" stroke="var(--cyan)" stroke-width="2" class="node-circle" />
+                <text x="32" y="79" font-family="var(--font-mono)" font-size="6.2" fill="var(--ink)" text-anchor="middle" class="node-text">PUSH</text>
+
+                <rect x="92" y="61" width="48" height="30" rx="4" fill="var(--bg-dark)" stroke="var(--violet)" stroke-width="2" class="node-rect" />
+                <text x="116" y="79" font-family="var(--font-mono)" font-size="6" fill="var(--ink)" text-anchor="middle" class="node-text">ACTIONS</text>
+
+                <rect x="176" y="61" width="48" height="30" rx="4" fill="var(--bg-dark)" stroke="var(--orange)" stroke-width="2" class="node-rect" />
+                <text x="200" y="79" font-family="var(--font-mono)" font-size="6" fill="var(--ink)" text-anchor="middle" class="node-text">OIDC</text>
+
+                <circle cx="284" cy="76" r="16" fill="var(--bg-dark)" stroke="var(--orange)" stroke-width="2" class="node-circle" />
+                <text x="284" y="79" font-family="var(--font-mono)" font-size="6.5" fill="var(--ink)" text-anchor="middle" class="node-text">ECR</text>
+
+                <rect x="260" y="121" width="48" height="30" rx="4" fill="var(--bg-dark)" stroke="var(--blue)" stroke-width="2" class="node-rect" />
+                <text x="284" y="139" font-family="var(--font-mono)" font-size="6.2" fill="var(--ink)" text-anchor="middle" class="node-text">ECS</text>
+
+                <rect x="136" y="121" width="48" height="30" rx="4" fill="var(--bg-dark)" stroke="var(--blue)" stroke-width="2" class="node-rect" />
+                <text x="160" y="139" font-family="var(--font-mono)" font-size="6.5" fill="var(--ink)" text-anchor="middle" class="node-text">ALB</text>
+
+                <circle cx="60" cy="136" r="16" fill="var(--bg-dark)" stroke="var(--green)" stroke-width="2" class="node-circle" />
+                <text x="60" y="139" font-family="var(--font-mono)" font-size="6" fill="var(--ink)" text-anchor="middle" class="node-text">FLASK</text>
+
+                <circle r="3" fill="var(--cyan)" class="proj-packet">
+                  <animateMotion dur="4.2s" repeatCount="indefinite" path="M 32 76 L 284 76 L 284 136 L 60 136" />
+                </circle>
+                <circle r="2.6" fill="var(--green)" class="proj-packet" style="animation-delay: 2.1s;">
+                  <animateMotion dur="4.2s" repeatCount="indefinite" path="M 32 76 L 284 76 L 284 136 L 60 136" />
+                </circle>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project C: AWS Infrastructure Provisioning Using Terraform -->
+        <div class="glass-panel proj-card rv-scale">
+          <div class="proj-grid">
+            <div>
+              <div class="proj-head">
+                <h3 class="proj-title font-display">AWS Infrastructure Provisioning — Terraform</h3>
+                <span class="status-pill status-iac">IaC Active</span>
+              </div>
+              <p class="proj-desc">
+                Foundational Infrastructure as Code project provisioning AWS EC2 resources using Terraform and HCL. Demonstrates the complete automated provisioning lifecycle — <code>init</code>, <code>validate</code>, <code>plan</code>, <code>apply</code>, verify, and <code>destroy</code>.
+              </p>
+              <div class="proj-metrics">
+                <div><span class="lbl">COMPUTE</span><span class="val">Amazon EC2</span></div>
+                <div><span class="lbl">ROUTING</span><span class="val">AWS Provider API</span></div>
+                <div><span class="lbl">STACK</span><span class="val">Terraform + HCL</span></div>
+              </div>
+              <div class="proj-tags">
+                <span class="tech-tag">AWS</span>
+                <span class="tech-tag">Terraform</span>
+                <span class="tech-tag">HCL</span>
+                <span class="tech-tag">Amazon EC2</span>
+                <span class="tech-tag">Git / GitHub</span>
+                <span class="tech-tag">Linux</span>
+              </div>
+              <div class="proj-actions">
+                <a href="https://github.com/Kalyanaramansri/terraform-tier1-aws-project" target="_blank" rel="noopener noreferrer" class="btn btn-ghost ripple magnetic">
+                  <i data-lucide="github" style="width:14px;height:14px"></i> View Repository
+                </a>
+                <button type="button" class="btn btn-ghost btn-arch ripple magnetic" data-view-arch="terraform">
+                  <i data-lucide="git-branch" style="width:14px;height:14px"></i> View Architecture
+                </button>
+              </div>
+            </div>
+            <div class="proj-diagram-panel">
+              <svg class="proj-diagram-svg" viewBox="0 0 320 200" aria-label="DEV to Terraform CLI to AWS Provider to EC2 flow diagram">
+                <path id="pc-path" d="M 38 100 L 282 100" fill="none" stroke="rgba(139, 92, 246, 0.25)" stroke-width="1.5" />
+
+                <circle cx="38" cy="100" r="15" fill="var(--bg-dark)" stroke="var(--cyan)" stroke-width="2" class="node-circle" />
+                <text x="38" y="103" font-family="var(--font-mono)" font-size="6.5" fill="var(--ink)" text-anchor="middle" class="node-text">DEV</text>
+
+                <rect x="86" y="84" width="54" height="32" rx="4" fill="var(--bg-dark)" stroke="var(--violet)" stroke-width="2" class="node-rect" />
+                <text x="113" y="103" font-family="var(--font-mono)" font-size="5.8" fill="var(--ink)" text-anchor="middle" class="node-text">TERRAFORM</text>
+
+                <rect x="174" y="84" width="54" height="32" rx="4" fill="var(--bg-dark)" stroke="var(--blue)" stroke-width="2" class="node-rect" />
+                <text x="201" y="103" font-family="var(--font-mono)" font-size="6" fill="var(--ink)" text-anchor="middle" class="node-text">AWS API</text>
+
+                <circle cx="282" cy="100" r="16" fill="var(--bg-dark)" stroke="var(--orange)" stroke-width="2" class="node-circle" />
+                <text x="282" y="103" font-family="var(--font-mono)" font-size="6.5" fill="var(--ink)" text-anchor="middle" class="node-text">EC2</text>
+
+                <circle r="3" fill="var(--violet)" class="proj-packet">
+                  <animateMotion dur="3.4s" repeatCount="indefinite" path="M 38 100 L 282 100" />
+                </circle>
+              </svg>
+            </div>
+          </div>
+        </div>
+
         <!-- Project 1: AWS Employee Management Portal -->
         <div class="glass-panel proj-card rv-scale">
           <div class="proj-grid">
@@ -564,13 +784,59 @@
     <div class="wrap">
       <div class="eyebrow rv">LIVING PATHWAY</div>
       <h2 class="sec-h rv">Reference Cloud Architecture</h2>
-      <p class="sec-sub rv">Traffic flow diagnostics showing a client request routing through edge configurations down to relational database storage layers on AWS.</p>
+      <p class="sec-sub rv">Select a project tab to inspect its request or CI/CD flow, hover nodes to read component roles, or open the exported architecture diagram fullscreen.</p>
+
+      <!-- Architecture Diagram Tabs -->
+      <div class="arch-tabs rv" role="tablist" aria-label="Project architecture diagrams">
+        <button type="button" class="arch-tab active" role="tab" aria-selected="true" aria-controls="arch-view-reference" data-arch-tab="reference">
+          <i data-lucide="layers" style="width:14px;height:14px"></i> Reference AWS
+        </button>
+        <button type="button" class="arch-tab" role="tab" aria-selected="false" aria-controls="arch-view-project" data-arch-tab="jenkins">
+          <i data-lucide="webhook" style="width:14px;height:14px"></i> Jenkins Webhook CI/CD
+        </button>
+        <button type="button" class="arch-tab" role="tab" aria-selected="false" aria-controls="arch-view-project" data-arch-tab="ecs">
+          <i data-lucide="container" style="width:14px;height:14px"></i> ECS Fargate CI/CD
+        </button>
+        <button type="button" class="arch-tab" role="tab" aria-selected="false" aria-controls="arch-view-project" data-arch-tab="terraform">
+          <i data-lucide="box" style="width:14px;height:14px"></i> Terraform EC2 IaC
+        </button>
+      </div>
       
       <div class="flow-split-layout">
-        <!-- Vertical Graph Path -->
+        <!-- Diagram Panel (switches between Reference vertical flow & interactive project SVG) -->
         <div class="glass-panel flow-panel rv-scale" style="padding: clamp(24px, 5vw, 44px); --flow-color: var(--blue)">
-          <div class="flow-list" id="arch-flow">
-            <!-- Programmatically populated with nodes and packet connectors -->
+          <div id="arch-view-reference" role="tabpanel">
+            <div class="flow-list" id="arch-flow">
+              <!-- Programmatically populated with nodes and packet connectors -->
+            </div>
+          </div>
+
+          <div id="arch-view-project" role="tabpanel" hidden>
+            <div class="arch-proj-head">
+              <div>
+                <h3 id="arch-proj-title" class="font-display arch-proj-title"></h3>
+                <p id="arch-proj-sub" class="arch-proj-sub"></p>
+              </div>
+              <button type="button" class="btn btn-ghost arch-fullscreen-btn" id="arch-open-lightbox" aria-label="Open exported architecture diagram fullscreen">
+                <i data-lucide="maximize-2" style="width:14px;height:14px"></i> Fullscreen
+              </button>
+            </div>
+
+            <div class="arch-svg-stage" id="arch-svg-stage">
+              <!-- Interactive inline SVG injected per project tab -->
+              <div class="arch-node-tooltip font-mono" id="arch-node-tooltip" role="tooltip" hidden></div>
+            </div>
+
+            <div class="arch-export-bar">
+              <button type="button" class="arch-export-thumb" id="arch-export-trigger" aria-label="Open architecture SVG preview in lightbox">
+                <img id="arch-export-img" src="assets/architecture/jenkins-github-webhook-cicd.svg" alt="Exported architecture diagram preview" loading="lazy">
+              </button>
+              <div class="arch-export-meta">
+                <span class="font-mono arch-export-label">EXPORTED ASSET</span>
+                <span class="font-mono arch-export-path" id="arch-export-path">assets/architecture/jenkins-github-webhook-cicd.svg</span>
+                <span class="arch-export-hint">Click the diagram preview or Fullscreen to inspect in the lightbox.</span>
+              </div>
+            </div>
           </div>
         </div>
         
@@ -579,18 +845,18 @@
           <div>
             <div class="console-header">
               <span class="console-status"><span class="pulse-dot"></span> LIVE_MONITOR</span>
-              <span class="console-title">// REQUEST_DIAGNOSTICS</span>
+              <span class="console-title" id="arch-console-title">// REQUEST_DIAGNOSTICS</span>
             </div>
-            <div class="console-prompt">&gt; tail -f /var/log/nginx/access.log</div>
+            <div class="console-prompt" id="arch-console-prompt">&gt; tail -f /var/log/nginx/access.log</div>
             <div class="flow-console-logs" id="arch-logs">
               <div class="log-line">HTTP/2 listener initialized on port 443...</div>
               <div class="log-line">Waiting for client request trigger...</div>
             </div>
           </div>
           <div class="console-metadata">
-            TARGET: AWS ALB // AUTO-SCALE<br>
-            HEALTH: 100% OK // STABLE<br>
-            TIME: 2026-08-14T20:57:44Z
+            TARGET: <span id="arch-console-target">AWS ALB // AUTO-SCALE</span><br>
+            HEALTH: <span id="arch-console-health">100% OK // STABLE</span><br>
+            TIME: <span class="live-utc-time">--</span>
           </div>
         </div>
       </div>
@@ -628,7 +894,8 @@
           <div class="console-metadata">
             RUNNER: DOCKER_CONTAINER<br>
             STATUS: ACTIVE // WAITING<br>
-            METADATA: DEPLOY_ROLLING
+            METADATA: DEPLOY_ROLLING<br>
+            TIME: <span class="live-utc-time">--</span>
           </div>
         </div>
       </div>
@@ -684,16 +951,16 @@
       <h2 class="sec-h rv" style="margin-bottom:8px">Let's build something.</h2>
       <p class="sec-sub rv" style="margin-bottom:30px">Open to cloud systems engineering, automation, and DevOps placements. Systems parameters operational.</p>
       
-      <a href="mailto:kalyanaramansri6@gmail.com" class="btn btn-primary ripple magnetic rv-scale" style="padding: 14px 28px; font-size:14px">
+      <a href="mailto:kalyanaramansanthanraj@gmail.com" class="btn btn-primary ripple magnetic rv-scale" style="padding: 14px 28px; font-size:14px">
         <i data-lucide="mail" style="width:16px;height:16px"></i> Send Email
       </a>
       
       <div class="contact-actions">
-        <a href="mailto:kalyanaramansri6@gmail.com" class="glass-panel contact-card rv-scale">
+        <a href="mailto:kalyanaramansanthanraj@gmail.com" class="glass-panel contact-card rv-scale">
           <div class="contact-icon" style="color: var(--orange); border-color: rgba(255, 153, 0, 0.2);"><i data-lucide="mail"></i></div>
           <div>
             <div class="contact-label">Email</div>
-            <div class="contact-val">kalyanaramansri6@gmail.com</div>
+            <div class="contact-val">kalyanaramansanthanraj@gmail.com</div>
           </div>
         </a>
         <a href="https://github.com/Kalyanaramansri" target="_blank" rel="noopener" class="glass-panel contact-card rv-scale">
@@ -729,7 +996,7 @@
   <div class="wrap">
     <footer>
       <div>
-        <span>© 2026 Kalyanaraman S. Built with <span class="footer-heart">♥</span> for cloud environments.</span>
+        <span>© 2026 Kalyanaraman S · Tiruchirappalli, Tamil Nadu, India. Built with <span class="footer-heart">♥</span> for cloud environments.</span>
         <div class="footer-stack">
           <span class="fs-tag">HTML5 / Canvas</span>
           <span class="fs-tag">CSS3 Glass</span>
@@ -738,13 +1005,84 @@
           <span class="fs-tag">Lenis Smooth</span>
         </div>
       </div>
-      <button onclick="lenis ? lenis.scrollTo('#hero') : window.scrollTo({top:0,behavior:'smooth'})">
+      <button type="button" onclick="lenis ? lenis.scrollTo('#hero') : window.scrollTo({top:0,behavior:'smooth'})">
         Back to top <i data-lucide="arrow-up"></i>
       </button>
     </footer>
   </div>
 
 </main>
+
+<!-- RESUME VIEWER MODAL -->
+<div id="resume-modal" class="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" hidden>
+  <div class="resume-modal-backdrop" data-close-resume></div>
+  <div class="resume-modal-dialog glass-panel">
+    <div class="resume-modal-head">
+      <div class="resume-modal-title-group">
+        <span class="resume-modal-kicker font-mono"><span class="pulse-dot"></span>PDF_VIEWER</span>
+        <h2 id="resume-modal-title" class="font-display resume-modal-title">Kalyanaraman S — Resume</h2>
+      </div>
+      <div class="resume-modal-actions">
+        <a href="resume/resume_kalyanaraman.pdf" download="Kalyanaraman_S_Resume.pdf" class="btn btn-primary" aria-label="Download resume as PDF">
+          <i data-lucide="download" style="width:14px;height:14px"></i> Download
+        </a>
+        <a href="resume/resume_kalyanaraman.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" aria-label="Open resume in a new tab">
+          <i data-lucide="external-link" style="width:14px;height:14px"></i> Open in new tab
+        </a>
+        <button type="button" class="icon-btn resume-modal-close" data-close-resume aria-label="Close resume viewer">
+          <i data-lucide="x" style="width:16px;height:16px"></i>
+        </button>
+      </div>
+    </div>
+    <div class="resume-modal-body">
+      <object class="resume-pdf-frame" data="resume/resume_kalyanaraman.pdf#view=FitH" type="application/pdf" aria-label="Embedded resume PDF preview">
+        <div class="resume-fallback">
+          <i data-lucide="file-text" style="width:32px;height:32px;color:var(--cyan)"></i>
+          <p>Your browser can't display embedded PDFs inline (common on some mobile browsers).</p>
+          <div class="resume-fallback-actions">
+            <a href="resume/resume_kalyanaraman.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <i data-lucide="external-link" style="width:14px;height:14px"></i> Open PDF
+            </a>
+            <a href="resume/resume_kalyanaraman.pdf" download="Kalyanaraman_S_Resume.pdf" class="btn btn-ghost">
+              <i data-lucide="download" style="width:14px;height:14px"></i> Download Resume
+            </a>
+          </div>
+        </div>
+      </object>
+      <p class="resume-mobile-note font-mono">
+        Having trouble scrolling the preview on mobile?
+        <a href="resume/resume_kalyanaraman.pdf" target="_blank" rel="noopener noreferrer">Open PDF in a new tab</a>.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ARCHITECTURE LIGHTBOX MODAL -->
+<div id="arch-lightbox" class="resume-modal arch-lightbox" role="dialog" aria-modal="true" aria-labelledby="arch-lightbox-title" hidden>
+  <div class="resume-modal-backdrop" data-close-lightbox></div>
+  <div class="resume-modal-dialog glass-panel arch-lightbox-dialog">
+    <div class="resume-modal-head">
+      <div class="resume-modal-title-group">
+        <span class="resume-modal-kicker font-mono"><span class="pulse-dot"></span>ARCHITECTURE_EXPORT</span>
+        <h2 id="arch-lightbox-title" class="font-display resume-modal-title">Architecture Diagram</h2>
+      </div>
+      <div class="resume-modal-actions">
+        <a id="arch-lightbox-download" href="assets/architecture/jenkins-github-webhook-cicd.svg" download class="btn btn-primary" aria-label="Download architecture diagram SVG">
+          <i data-lucide="download" style="width:14px;height:14px"></i> Download SVG
+        </a>
+        <a id="arch-lightbox-open" href="assets/architecture/jenkins-github-webhook-cicd.svg" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" aria-label="Open architecture diagram in a new tab">
+          <i data-lucide="external-link" style="width:14px;height:14px"></i> Open SVG
+        </a>
+        <button type="button" class="icon-btn resume-modal-close" data-close-lightbox aria-label="Close architecture lightbox">
+          <i data-lucide="x" style="width:16px;height:16px"></i>
+        </button>
+      </div>
+    </div>
+    <div class="arch-lightbox-body">
+      <img id="arch-lightbox-img" src="assets/architecture/jenkins-github-webhook-cicd.svg" alt="Fullscreen architecture diagram" loading="lazy">
+    </div>
+  </div>
+</div>
 
 <!-- ============================================================
      APPLICATION SCRIPTS & DIAGNOSTICS LOGIC

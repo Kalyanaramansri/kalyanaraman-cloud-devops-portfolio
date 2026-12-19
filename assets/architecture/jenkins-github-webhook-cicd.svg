@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" role="img" aria-labelledby="title-jenkins desc-jenkins">
+  <title id="title-jenkins">Jenkins GitHub Webhook CI/CD Architecture</title>
+  <desc id="desc-jenkins">Developer pushes code to GitHub repository, triggering a webhook to a Jenkins server on EC2 inside a Terraform-provisioned AWS VPC with multi-AZ subnets, executing an automated pipeline and reporting build status.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#030712"/>
+      <stop offset="100%" stop-color="#07111F"/>
+    </linearGradient>
+    <filter id="glowBlue" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#06B6D4"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8B5CF6"/>
+    </marker>
+    <style>
+      .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+      .disp { font-family: 'Space Grotesk', system-ui, sans-serif; }
+      .title { fill: #F3F4F6; font-size: 20px; font-weight: 700; }
+      .subtitle { fill: #9CA3AF; font-size: 11px; letter-spacing: 0.08em; }
+      .lbl { fill: #F3F4F6; font-size: 12px; font-weight: 600; text-anchor: middle; }
+      .sub { fill: #9CA3AF; font-size: 9.5px; text-anchor: middle; }
+      .edge-lbl { fill: #06B6D4; font-size: 9px; text-anchor: middle; }
+      .zone-lbl { fill: #FF9900; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; }
+      .node { fill: #07111F; stroke-width: 1.8; }
+    </style>
+  </defs>
+
+  <rect width="920" height="520" rx="16" fill="url(#bg)"/>
+  <g stroke="rgba(255,255,255,0.03)" stroke-width="1">
+    <path d="M0 104 H920 M0 208 H920 M0 312 H920 M0 416 H920 M153 0 V520 M306 0 V520 M460 0 V520 M613 0 V520 M766 0 V520"/>
+  </g>
+
+  <!-- Header -->
+  <text x="40" y="46" class="disp title">Jenkins GitHub Webhook CI/CD</text>
+  <text x="40" y="66" class="mono subtitle">AUTOMATED WEBHOOK TRIGGER  //  TERRAFORM-PROVISIONED AWS VPC &amp; EC2</text>
+  <rect x="786" y="28" width="94" height="26" rx="13" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.35)"/>
+  <circle cx="804" cy="41" r="4" fill="#10B981"/>
+  <text x="842" y="45" class="mono" font-size="10" fill="#10B981" text-anchor="middle">HEALTHY</text>
+
+  <!-- AWS VPC Zone -->
+  <rect x="460" y="110" width="420" height="260" rx="14" fill="rgba(255,153,0,0.03)" stroke="rgba(255,153,0,0.35)" stroke-dasharray="6 5"/>
+  <text x="480" y="132" class="mono zone-lbl">AWS VPC // MULTI-AZ SUBNETS (TERRAFORM IaC)</text>
+
+  <!-- Connectors -->
+  <line x1="170" y1="205" x2="225" y2="205" stroke="#06B6D4" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <text x="197" y="195" class="mono edge-lbl">git push</text>
+
+  <line x1="375" y1="205" x2="430" y2="205" stroke="#06B6D4" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <text x="402" y="195" class="mono edge-lbl">POST</text>
+
+  <path d="M 555 205 L 610 205" fill="none" stroke="#8B5CF6" stroke-width="2" marker-end="url(#arrowViolet)"/>
+  <text x="582" y="195" class="mono edge-lbl" fill="#8B5CF6">trigger</text>
+
+  <line x1="690" y1="240" x2="690" y2="282" stroke="#8B5CF6" stroke-width="2" marker-end="url(#arrowViolet)"/>
+  <line x1="770" y1="312" x2="800" y2="312" stroke="#10B981" stroke-width="2"/>
+  <path d="M 610 312 L 500 312" fill="none" stroke="#10B981" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <text x="556" y="302" class="mono" font-size="9" fill="#10B981" text-anchor="middle">status callback</text>
+
+  <!-- Terraform provisioning dashed arrows -->
+  <path d="M 240 432 H 495 V 372" fill="none" stroke="#FF9900" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowCyan)"/>
+  <text x="368" y="422" class="mono" font-size="9" fill="#FF9900" text-anchor="middle">terraform apply (VPC, Subnets, EC2)</text>
+
+  <!-- Row 1 Nodes -->
+  <g filter="url(#glowBlue)">
+    <rect x="40" y="170" width="130" height="70" rx="10" class="node" stroke="#06B6D4"/>
+    <text x="105" y="201" class="disp lbl">Developer</text>
+    <text x="105" y="220" class="mono sub">Commit &amp; Push</text>
+  </g>
+
+  <rect x="228" y="170" width="147" height="70" rx="10" class="node" stroke="#3B82F6"/>
+  <text x="301" y="201" class="disp lbl">GitHub Repo</text>
+  <text x="301" y="220" class="mono sub">Source + Webhook</text>
+
+  <rect x="433" y="170" width="122" height="70" rx="10" class="node" stroke="#06B6D4"/>
+  <text x="494" y="201" class="disp lbl">Webhook</text>
+  <text x="494" y="220" class="mono sub">HTTP Payload</text>
+
+  <rect x="613" y="170" width="157" height="70" rx="10" class="node" stroke="#8B5CF6"/>
+  <text x="691" y="201" class="disp lbl">Jenkins Server</text>
+  <text x="691" y="220" class="mono sub">EC2 Instance :8080</text>
+
+  <!-- Row 2 Nodes inside VPC -->
+  <rect x="613" y="284" width="157" height="58" rx="10" class="node" stroke="#8B5CF6"/>
+  <text x="691" y="310" class="disp lbl">Pipeline Build</text>
+  <text x="691" y="327" class="mono sub">Automated Execution</text>
+
+  <rect x="478" y="284" width="102" height="58" rx="10" fill="rgba(16,185,129,0.08)" stroke="#10B981" stroke-width="1.8"/>
+  <text x="529" y="310" class="disp lbl" fill="#10B981">Build Status</text>
+  <text x="529" y="327" class="mono sub">Pass / Fail</text>
+
+  <rect x="786" y="170" width="76" height="172" rx="8" fill="rgba(255,153,0,0.05)" stroke="rgba(255,153,0,0.35)"/>
+  <text x="824" y="236" class="mono" font-size="9" fill="#FF9900" text-anchor="middle">AZ-a</text>
+  <text x="824" y="256" class="mono" font-size="9" fill="#9CA3AF" text-anchor="middle">Subnet</text>
+  <line x1="798" y1="268" x2="850" y2="268" stroke="rgba(255,153,0,0.25)"/>
+  <text x="824" y="286" class="mono" font-size="9" fill="#FF9900" text-anchor="middle">AZ-b</text>
+  <text x="824" y="306" class="mono" font-size="9" fill="#9CA3AF" text-anchor="middle">Subnet</text>
+
+  <!-- Supporting Terraform Box -->
+  <rect x="40" y="398" width="200" height="68" rx="10" class="node" stroke="#FF9900"/>
+  <text x="140" y="427" class="disp lbl">Terraform IaC</text>
+  <text x="140" y="446" class="mono sub">VPC • Subnets • EC2</text>
+
+  <!-- Footer -->
+  <text x="40" y="496" class="mono" font-size="10" fill="#4B5563">github.com/Kalyanaramansri/jenkins-github-webhook-cicd</text>
+  <text x="880" y="496" class="mono" font-size="10" fill="#4B5563" text-anchor="end">STACK: JENKINS • GITHUB WEBHOOKS • TERRAFORM • AWS EC2</text>
+</svg>

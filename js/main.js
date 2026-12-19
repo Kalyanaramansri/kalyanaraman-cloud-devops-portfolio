@@ -46,7 +46,7 @@ document.documentElement.classList.add('js-ready');
 const safetyTimer = setTimeout(revealEverything, 4000);
 
 window.addEventListener('load', () => {
-  if (!gsapReady) { revealEverything(); clearTimeout(safetyTimer); return; }
+  if (!gsapReady || reduceMotion) { revealEverything(); clearTimeout(safetyTimer); initScrollAnimations(); return; }
   try {
     gsap.to('#loader-fill', { width: '100%', duration: 1.0, ease: 'power2.out' });
     setTimeout(() => {
@@ -260,7 +260,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
    ============================================================ */
 (function(){
   const glow = document.getElementById('cursor-glow');
-  if (!glow) return;
+  if (!glow || reduceMotion) return;
   let mx = window.innerWidth / 2, my = window.innerHeight / 2;
   let cx = mx, cy = my;
   window.addEventListener('mousemove', e => {
@@ -299,20 +299,86 @@ function bindTilt(el) {
 document.querySelectorAll('.glass-panel').forEach(bindTilt);
 
 /* ============================================================
-   MOBILE DRAWER ACTION
+   MOBILE DRAWER ACTION (GSAP SLIDE-IN)
    ============================================================ */
-function toggleDrawer() {
-  document.getElementById('mobile-drawer').classList.toggle('open');
-  document.getElementById('hamburger').classList.toggle('open');
+let drawerOpen = false;
+function toggleDrawer(forceState) {
+  const drawer = document.getElementById('mobile-drawer');
+  const panel = document.getElementById('mobile-panel');
+  const hamburger = document.getElementById('hamburger');
+  if (!drawer || !panel || !hamburger) return;
+
+  const nextState = (typeof forceState === 'boolean') ? forceState : !drawerOpen;
+  if (nextState === drawerOpen) return;
+  drawerOpen = nextState;
+
+  hamburger.classList.toggle('open', drawerOpen);
+  hamburger.setAttribute('aria-expanded', String(drawerOpen));
+  drawer.classList.toggle('open', drawerOpen);
+
+  if (drawerOpen) {
+    if (lenis) lenis.stop();
+    if (gsapReady && !reduceMotion) {
+      gsap.killTweensOf(panel);
+      gsap.fromTo(panel, { x: '100%' }, { x: '0%', duration: 0.38, ease: 'power3.out' });
+      gsap.fromTo(panel.querySelectorAll(':scope > a, :scope > .nav-more, :scope > .mobile-resume-actions'),
+        { x: 18, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.32, stagger: 0.03, ease: 'power2.out', clearProps: 'transform,opacity' }
+      );
+    } else {
+      panel.style.transform = 'translateX(0)';
+    }
+  } else {
+    if (lenis && !resumeModalOpen) lenis.start();
+    if (gsapReady && !reduceMotion) {
+      gsap.killTweensOf(panel);
+      gsap.to(panel, { x: '100%', duration: 0.28, ease: 'power2.in' });
+    } else {
+      panel.style.transform = 'translateX(100%)';
+    }
+  }
 }
+
+let lightboxOpen = false;
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && drawerOpen && !resumeModalOpen && !lightboxOpen) {
+    toggleDrawer(false);
+    const hamburger = document.getElementById('hamburger');
+    if (hamburger) hamburger.focus();
+  }
+});
+
+/* ============================================================
+   "MORE" NAV DROPDOWN GROUPS
+   ============================================================ */
+document.querySelectorAll('[data-more-group]').forEach(group => {
+  const toggle = group.querySelector('.nav-more-toggle');
+  const menu = group.querySelector('.nav-more-menu');
+  if (!toggle || !menu) return;
+  toggle.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    const next = !expanded;
+    toggle.setAttribute('aria-expanded', String(next));
+    if (next) {
+      menu.hidden = false;
+      if (gsapReady && !reduceMotion) {
+        gsap.fromTo(menu, { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: 0.22, ease: 'power2.out', clearProps: 'transform,opacity' });
+      }
+    } else {
+      menu.hidden = true;
+    }
+    if (typeof updateActiveNav === 'function') setTimeout(updateActiveNav, 10);
+  });
+});
 
 /* ============================================================
    SCROLLSPY ACTIVE INDICATOR
    ============================================================ */
 const sectionIds = ['about', 'skills', 'projects', 'architecture', 'pipeline', 'journey', 'certifications', 'github', 'contact'];
-const navLinks = document.querySelectorAll('#sidebar-nav a');
+const navLinks = document.querySelectorAll('#sidebar-nav a, #mobile-panel a[data-sec]');
 const indicator = document.getElementById('snav-indicator');
 const navBox = document.getElementById('sidebar-nav');
+const sidebarMoreToggle = document.querySelector('#sidebar-nav .nav-more-toggle');
 
 function updateActiveNav() {
   let activeId = null;
@@ -326,22 +392,168 @@ function updateActiveNav() {
       break;
     }
   }
-  
+
+  let activeElForIndicator = null;
   navLinks.forEach(link => {
     const isActive = (link.dataset.sec === activeId);
     link.classList.toggle('active', isActive);
-    if (isActive && navBox && indicator) {
-      const lr = link.getBoundingClientRect();
-      const cr = navBox.getBoundingClientRect();
-      indicator.style.top = (lr.top - cr.top) + 'px';
-      indicator.style.height = lr.height + 'px';
-      indicator.style.opacity = '1';
+    if (isActive && link.closest('#sidebar-nav')) {
+      const hiddenParent = link.closest('.nav-more-menu[hidden]');
+      activeElForIndicator = hiddenParent ? sidebarMoreToggle : link;
     }
   });
+
+  document.querySelectorAll('.nav-more-toggle').forEach(toggle => {
+    const groupSecs = (toggle.dataset.secGroup || 'certifications,github').split(',');
+    toggle.classList.toggle('active', groupSecs.includes(activeId));
+  });
+
+  if (activeElForIndicator && navBox && indicator) {
+    const lr = activeElForIndicator.getBoundingClientRect();
+    const cr = navBox.getBoundingClientRect();
+    indicator.style.top = (lr.top - cr.top) + 'px';
+    indicator.style.height = lr.height + 'px';
+    indicator.style.opacity = '1';
+  } else if (indicator && !activeId) {
+    indicator.style.opacity = '0';
+  }
 }
 window.addEventListener('scroll', updateActiveNav, { passive: true });
 window.addEventListener('resize', updateActiveNav);
 setTimeout(updateActiveNav, 400);
+
+/* ============================================================
+   HERO ROTATING ROLE LINE (GSAP TEXT SWAP)
+   ============================================================ */
+(function(){
+  const target = document.getElementById('hero-role-swap');
+  if (!target || reduceMotion || !gsapReady) return;
+  const roles = ['AWS Architect', 'Terraform', 'Docker', 'CI/CD', 'Linux'];
+  let idx = 0;
+  setInterval(() => {
+    idx = (idx + 1) % roles.length;
+    gsap.to(target, {
+      y: -8,
+      opacity: 0,
+      duration: 0.25,
+      ease: 'power2.in',
+      onComplete: () => {
+        target.textContent = roles[idx];
+        gsap.fromTo(target,
+          { y: 8, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.3, ease: 'power2.out' }
+        );
+      }
+    });
+  }, 2600);
+})();
+
+/* ============================================================
+   LIVE UTC TIMESTAMP (ARCHITECTURE & PIPELINE CONSOLES)
+   ============================================================ */
+(function(){
+  const nodes = document.querySelectorAll('.live-utc-time');
+  if (!nodes.length) return;
+  function tick() {
+    const iso = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+    nodes.forEach(n => { n.textContent = iso; });
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+
+/* ============================================================
+   ACCESSIBLE RESUME VIEWER MODAL
+   ============================================================ */
+let resumeModalOpen = false;
+(function(){
+  const modal = document.getElementById('resume-modal');
+  if (!modal) return;
+  const dialog = modal.querySelector('.resume-modal-dialog');
+  const backdrop = modal.querySelector('.resume-modal-backdrop');
+  const closeBtn = modal.querySelector('.resume-modal-close');
+  let lastTrigger = null;
+
+  const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  function getFocusable() {
+    return Array.from(modal.querySelectorAll(focusableSelector))
+      .filter(el => el.offsetParent !== null);
+  }
+
+  function openModal(triggerEl) {
+    if (resumeModalOpen) return;
+    resumeModalOpen = true;
+    lastTrigger = triggerEl || document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (lenis) lenis.stop();
+
+    if (gsapReady && !reduceMotion) {
+      gsap.killTweensOf([backdrop, dialog]);
+      gsap.fromTo(backdrop, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'power2.out' });
+      gsap.fromTo(dialog,
+        { opacity: 0, scale: 0.94, y: 12 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.34, ease: 'power3.out' }
+      );
+    }
+
+    setTimeout(() => { if (closeBtn) closeBtn.focus(); }, 30);
+  }
+
+  function closeModal() {
+    if (!resumeModalOpen) return;
+    const finish = () => {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      resumeModalOpen = false;
+      if (lenis && !drawerOpen && !lightboxOpen) lenis.start();
+      if (lastTrigger && lastTrigger.offsetParent !== null && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      } else {
+        const fallback = document.getElementById('hamburger') || document.querySelector('[data-open-resume]');
+        if (fallback && fallback.offsetParent !== null) fallback.focus();
+      }
+    };
+
+    if (gsapReady && !reduceMotion) {
+      gsap.killTweensOf([backdrop, dialog]);
+      gsap.to(backdrop, { opacity: 0, duration: 0.2, ease: 'power2.in' });
+      gsap.to(dialog, { opacity: 0, scale: 0.96, y: 8, duration: 0.22, ease: 'power2.in', onComplete: finish });
+    } else {
+      finish();
+    }
+  }
+
+  document.querySelectorAll('[data-open-resume]').forEach(btn => {
+    btn.addEventListener('click', () => openModal(btn));
+  });
+  modal.querySelectorAll('[data-close-resume]').forEach(el => {
+    el.addEventListener('click', closeModal);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (!resumeModalOpen) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeModal();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusable = getFocusable();
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+})();
 
 /* ============================================================
    SKILLS DATA & CONSTELLATION INTERACTIVE LOGIC
@@ -801,6 +1013,21 @@ const repos = [
    ============================================================ */
 function initScrollAnimations() {
   if (!gsapReady || !scrollTriggerReady) { revealEverything(); return; }
+  if (reduceMotion) {
+    revealEverything();
+    document.querySelectorAll('.proj-card').forEach(card => card.classList.add('active'));
+    wireFlowDiagnostics('arch-flow', 'arch-logs', archStages);
+    wireFlowDiagnostics('pipeline-flow', 'pipeline-logs', pipelineStages);
+    const tlItems = document.getElementById('tl-items');
+    const tlFill = document.getElementById('tl-fill');
+    const tlPacket = document.getElementById('tl-packet');
+    if (tlItems && tlFill && tlPacket) {
+      gsap.set(tlFill, { scaleY: 1, transformOrigin: 'bottom center' });
+      gsap.set(tlPacket, { autoAlpha: 0 });
+      tlItems.querySelectorAll('.tl-item').forEach(item => item.classList.add('active'));
+    }
+    return;
+  }
   
   // Set starting state for animations
   document.querySelectorAll('.rv').forEach(el => el.classList.add('js-anim'));
@@ -949,7 +1176,7 @@ function initScrollAnimations() {
   } catch(e) { console.warn('Journey animation trigger error:', e); }
 
   // Magnetic button effects
-  try {
+  if (!reduceMotion) try {
     document.querySelectorAll('.magnetic').forEach(btn => {
       btn.addEventListener('mousemove', e => {
         const r = btn.getBoundingClientRect();
@@ -984,3 +1211,543 @@ function triggerStatsCounter() {
 
 // Bind constellation interactions on ready
 setupSkillsInteractive();
+
+/* ============================================================
+   PROJECT ARCHITECTURE DIAGRAMS, TABS & LIGHTBOX
+   ============================================================ */
+(function(){
+  const tabs = document.querySelectorAll('[data-arch-tab]');
+  const refView = document.getElementById('arch-view-reference');
+  const projView = document.getElementById('arch-view-project');
+  const splitLayout = document.querySelector('#architecture .flow-split-layout');
+  const stage = document.getElementById('arch-svg-stage');
+  const tooltip = document.getElementById('arch-node-tooltip');
+  const projTitle = document.getElementById('arch-proj-title');
+  const projSub = document.getElementById('arch-proj-sub');
+  const exportImg = document.getElementById('arch-export-img');
+  const exportPath = document.getElementById('arch-export-path');
+  const consoleTitle = document.getElementById('arch-console-title');
+  const consolePrompt = document.getElementById('arch-console-prompt');
+  const consoleTarget = document.getElementById('arch-console-target');
+  const consoleHealth = document.getElementById('arch-console-health');
+  const archLogs = document.getElementById('arch-logs');
+
+  if (!tabs.length || !refView || !projView || !stage) return;
+
+  const pulse = (path, color, dur, delay = '0s') => reduceMotion ? '' :
+    `<circle r="3.6" fill="${color}"><animateMotion dur="${dur}" begin="${delay}" repeatCount="indefinite" path="${path}" /></circle>`;
+
+  const archProjects = {
+    jenkins: {
+      title: 'Jenkins GitHub Webhook CI/CD',
+      sub: 'Git push triggers automated Jenkins builds inside a Terraform-provisioned AWS VPC & EC2.',
+      asset: 'assets/architecture/jenkins-github-webhook-cicd.svg',
+      consoleTitle: '// JENKINS_WEBHOOK_LOG',
+      prompt: '> tail -f /var/log/jenkins/jenkins.log',
+      target: 'JENKINS EC2 // WEBHOOK_TRIGGER',
+      health: 'HEALTHY // BUILD_READY',
+      logs: [
+        'GitHub: push event received on branch main (commit a4f9c21)',
+        'Webhook: POST /github-webhook/ -> HTTP 200 OK',
+        'Terraform: verified VPC, multi-AZ subnets & EC2 state (0 drift)',
+        'Jenkins: pipeline job #42 queued on EC2 runner',
+        'Build: executing automated pipeline stages...',
+        'Status: Build #42 PASSED // reported back to GitHub'
+      ],
+      svg: () => `
+        <svg class="arch-inline-svg" viewBox="0 0 760 360" role="img" aria-label="Jenkins GitHub Webhook CI/CD interactive diagram">
+          <rect x="330" y="34" width="404" height="236" rx="12" fill="rgba(255,153,0,0.03)" stroke="rgba(255,153,0,0.38)" stroke-dasharray="5 4"/>
+          <text x="348" y="54" font-family="JetBrains Mono, monospace" font-size="9" fill="#FF9900" letter-spacing="0.08em">AWS VPC // MULTI-AZ SUBNETS (TERRAFORM)</text>
+
+          <path class="arch-draw-line" d="M 122 126 L 178 126" stroke="#06B6D4" stroke-width="2" fill="none"/>
+          <path class="arch-draw-line" d="M 294 126 L 350 126" stroke="#06B6D4" stroke-width="2" fill="none"/>
+          <path class="arch-draw-line" d="M 466 126 L 522 126" stroke="#8B5CF6" stroke-width="2" fill="none"/>
+          <path class="arch-draw-line" d="M 606 156 L 606 196" stroke="#8B5CF6" stroke-width="2" fill="none"/>
+          <path class="arch-draw-line" d="M 522 224 L 466 224" stroke="#10B981" stroke-width="2" fill="none"/>
+          <path class="arch-draw-line" d="M 190 302 H 390 V 272" stroke="#FF9900" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>
+
+          ${pulse('M 122 126 L 178 126 L 294 126 L 350 126 L 466 126 L 522 126 L 606 126 L 606 224 L 408 224', '#06B6D4', '5.5s')}
+          ${pulse('M 190 302 L 390 302 L 390 272', '#FF9900', '3.5s', '1s')}
+
+          <g class="arch-node-group" tabindex="0" data-tip-title="Developer" data-tip-desc="Commits code changes and pushes directly to the GitHub repository branch.">
+            <rect x="20" y="96" width="102" height="60" rx="8" fill="#07111F" stroke="#06B6D4" stroke-width="1.8"/>
+            <text x="71" y="123" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="600" fill="#F3F4F6" text-anchor="middle">Developer</text>
+            <text x="71" y="139" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#9CA3AF" text-anchor="middle">Git Push</text>
+          </g>
+
+          <g class="arch-node-group" tabindex="0" data-tip-title="GitHub Repository" data-tip-desc="Hosts source code and emits webhook HTTP payloads whenever commits are pushed.">
+            <rect x="178" y="96" width="116" height="60" rx="8" fill="#07111F" stroke="#3B82F6" stroke-width="1.8"/>
+            <text x="236" y="123" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="600" fill="#F3F4F6" text-anchor="middle">GitHub Repo</text>
+            <text x="236" y="139" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#9CA3AF" text-anchor="middle">Commit Event</text>
+          </g>
+
+          <g class="arch-node-group" tabindex="0" data-tip-title="GitHub Webhook" data-tip-desc="Instant HTTP POST callback notifying Jenkins to trigger the CI/CD job without polling.">
+            <rect x="350" y="96" width="116" height="60" rx="8" fill="#07111F" stroke="#06B6D4" stroke-width="1.8"/>
+            <text x="408" y="123" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="600" fill="#F3F4F6" text-anchor="middle">Webhook</text>
+            <text x="408" y="139" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#9CA3AF" text-anchor="middle">HTTP POST</text>
+          </g>
+
+          <g class="arch-node-group" tabindex="0" data-tip-title="Jenkins Server (EC2)" data-tip-desc="Self-hosted Jenkins automation server running on Terraform-provisioned AWS EC2.">
+            <rect x="522" y="96" width="168" height="60" rx="8" fill="#07111F" stroke="#8B5CF6" stroke-width="1.8"/>
+            <text x="606" y="123" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="600" fill="#F3F4F6" text-anchor="middle">Jenkins Server</text>
+            <text x="606" y="139" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#9CA3AF" text-anchor="middle">EC2 Instance :8080</text>
+          </g>
+
+          <g class="arch-node-group" tabindex="0" data-tip-title="Pipeline Execution" data-tip-desc="Runs automated pipeline stages triggered by the incoming webhook event.">
+            <rect x="522" y="196" width="168" height="56" rx="8" fill="#07111F" stroke="#8B5CF6" stroke-width="1.8"/>
+            <text x="606" y="221" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="600" fill="#F3F4F6" text-anchor="middle">Pipeline Build</text>
+            <text x="606" y="237" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#9CA3AF" text-anchor="middle">Automated Trigger</text>
+          </g>
+
+          <g class="arch-node-group" tabindex="0" data-tip-title="Build Status" data-tip-desc="Publishes pass/fail feedback for every commit so teams catch regressions early.">
+            <rect x="350" y="196" width="116" height="56" rx="8" fill="rgba(16,185,129,0.08)" stroke="#10B981" stroke-width="1.8"/>
+            <text x="408" y="221" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="600" fill="#10B981" text-anchor="middle">Build Status</text>
+            <text x="408" y="237" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#9CA3AF" text-anchor="middle">Pass / Fail</text>
+          </g>
+
+          <g class="arch-node-group" tabindex="0" data-tip-title="Terraform IaC" data-tip-desc="Provisions the underlying AWS VPC, multi-AZ subnets, and EC2 compute via code.">
+            <rect x="20" y="276" width="170" height="52" rx="8" fill="#07111F" stroke="#FF9900" stroke-width="1.8"/>
+            <text x="105" y="299" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="600" fill="#F3F4F6" text-anchor="middle">Terraform IaC</text>
+            <text x="105" y="315" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#9CA3AF" text-anchor="middle">VPC • Subnets • EC2</text>
+          </g>
+        </svg>
+      `
+    },
+    ecs: {
+      title: 'AWS ECS Fargate Production CI/CD',
+      sub: 'Keyless OIDC pipeline building Docker images to ECR and rolling out Flask containers on ECS Fargate.',
+      asset: 'assets/architecture/aws-ecs-production-cicd.svg',
+      consoleTitle: '// ECS_FARGATE_DEPLOY',
+      prompt: '> tail -f /aws/ecs/flask-service/stream',
+      target: 'ECS FARGATE // ALB + PRIVATE VPC',
+      health: 'ACTIVE // /health 200 OK',
+      logs: [
+        'GitHub Actions: workflow triggered on push to main',
+        'Docker: build & checks completed // image sha256:9b3e...',
+        'OIDC: exchanging short-lived token for AWS IAM Role',
+        'ECR: pushed image to repository flask-prod:v2.4.1',
+        'ECS Fargate: rolling update started across multi-AZ private subnets',
+        'ALB: target health check GET /health -> 200 OK',
+        'CloudWatch: logs streaming normally // autoscaling ready'
+      ],
+      svg: () => `
+        <svg class="arch-inline-svg" viewBox="0 0 760 400" role="img" aria-label="AWS ECS Fargate Production CI/CD interactive diagram">
+          <rect x="16" y="18" width="728" height="104" rx="10" fill="rgba(139,92,246,0.03)" stroke="rgba(139,92,246,0.35)" stroke-dasharray="5 4"/>
+          <text x="32" y="36" font-family="JetBrains Mono, monospace" font-size="9" fill="#8B5CF6" letter-spacing="0.08em">CI/CD WORKFLOW // GITHUB ACTIONS + OIDC</text>
+
+          <rect x="16" y="150" width="728" height="226" rx="12" fill="rgba(255,153,0,0.03)" stroke="rgba(255,153,0,0.38)" stroke-dasharray="5 4"/>
+          <text x="32" y="170" font-family="JetBrains Mono, monospace" font-size="9" fill="#FF9900" letter-spacing="0.08em">AWS VPC (MULTI-AZ) // PUBLIC &amp; PRIVATE SUBNETS // SECURITY GROUPS</text>
+
+          <path class="arch-draw-line" d="M 134 80 L 166 80" stroke="#06B6D4" stroke-width="2" fill="none"/>
+          <path class="arch-draw-line" d="M 282 80 L 314 80" stroke="#8B5CF6" stroke-width="2" fill="none"/>
+          <path class="arch-draw-line" d="M 432 80 L 464 80" stroke="#FF9900" stroke-width="2" fill="none"/>
+          <path class="arch-draw-line" d="M 580 80 L 612 80" stroke="#FF9900" stroke-width="2" fill="none"/>
+          <path class="arch-draw-line" d="M 670 108 V 136 H 316 V 206" stroke="#FF9900" stroke-width="2" fill="none"/>
+          <path class="arch-draw-line" d="M 176 238 L 238 238" stroke="#06B6D4" stroke-width="2" fill="none"/>
+          <path class="arch-draw-line" d="M 394 238 L 434 238" stroke="#10B981" stroke-width="2" fill="none"/>
+          <path class="arch-draw-line" d="M 572 238 L 610 238" stroke="#8B5CF6" stroke-width="1.8" stroke-dasharray="4 3" fill="none"/>
+
+          ${pulse('M 76 80 L 670 80 L 670 136 L 316 136 L 316 238', '#FF9900', '5.5s')}
+          ${pulse('M 110 238 L 500 238 L 670 238', '#10B981', '4.2s', '1.4s')}
+
+          <g class="arch-node-group" tabindex="0" data-tip-title="Developer / GitHub Push" data-tip-desc="Code push triggers the automated GitHub Actions deployment workflow.">
+            <rect x="30" y="52" width="104" height="56" rx="8" fill="#07111F" stroke="#06B6D4" stroke-width="1.8"/>
+            <text x="82" y="77" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="600" fill="#F3F4F6" text-anchor="middle">Developer</text>
+            <text x="82" y="93" font-family="JetBrains Mono, monospace" font-size="8" fill="#9CA3AF" text-anchor="middle">GitHub Push</text>
+          </g>
+
+          <g class="arch-node-group" tabindex="0" data-tip-title="GitHub Actions" data-tip-desc="Runs validation checks, linting, and orchestrates the container build pipeline.">
+            <rect x="166" y="52" width="116" height="56" rx="8" fill="#07111F" stroke="#8B5CF6" stroke-width="1.8"/>
+            <text x="224" y="77" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="600" fill="#F3F4F6" text-anchor="middle">GH Actions</text>
+            <text x="224" y="93" font-family="JetBrains Mono, monospace" font-size="8" fill="#9CA3AF" text-anchor="middle">Build &amp; Checks</text>
+          </g>
+
+          <g class="arch-node-group" tabindex="0" data-tip-title="Docker Build" data-tip-desc="Packages the Python Flask application and dependencies into an immutable image.">
+            <rect x="314" y="52" width="118" height="56" rx="8" fill="#07111F" stroke="#8B5CF6" stroke-width="1.8"/>
+            <text x="373" y="77" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="600" fill="#F3F4F6" text-anchor="middle">Docker Build</text>
+            <text x="373" y="93" font-family="JetBrains Mono, monospace" font-size="8" fill="#9CA3AF" text-anchor="middle">Container Image</text>
+          </g>
+
+          <g class="arch-node-group" tabindex="0" data-tip-title="AWS OIDC + IAM Role" data-tip-desc="Keyless federation exchanges a short-lived GitHub OIDC token for scoped IAM credentials.">
+            <rect x="464" y="52" width="116" height="56" rx="8" fill="#07111F" stroke="#FF9900" stroke-width="1.8"/>
+            <text x="522" y="77" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="600" fill="#F3F4F6" text-anchor="middle">OIDC / IAM</text>
+            <text x="522" y="93" font-family="JetBrains Mono, monospace" font-size="8" fill="#9CA3AF" text-anchor="middle">Keyless Auth</text>
+          </g>
+
+          <g class="arch-node-group" tabindex="0" data-tip-title="Amazon ECR" data-tip-desc="Private managed container registry storing versioned images ready for ECS Fargate.">
+            <rect x="612" y="52" width="116" height="56" rx="8" fill="#07111F" stroke="#FF9900" stroke-width="1.8"/>
+            <text x="670" y="77" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="600" fill="#F3F4F6" text-anchor="middle">Amazon ECR</text>
+            <text x="670" y="93" font-family="JetBrains Mono, monospace" font-size="8" fill="#9CA3AF" text-anchor="middle">Image Registry</text>
+          </g>
+
+          <g class="arch-node-group" tabindex="0" data-tip-title="Application Load Balancer" data-tip-desc="Public-subnet ingress distributing traffic across healthy ECS Fargate tasks.">
+            <rect x="36" y="206" width="140" height="64" rx="8" fill="#07111F" stroke="#3B82F6" stroke-width="1.8"/>
+            <text x="106" y="234" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="600" fill="#F3F4F6" text-anchor="middle">ALB (Public)</text>
+            <text x="106" y="250" font-family="JetBrains Mono, monospace" font-size="8" fill="#9CA3AF" text-anchor="middle">Load Balancer</text>
+          </g>
+
+          <g class="arch-node-group" tabindex="0" data-tip-title="ECS Fargate Service" data-tip-desc="Serverless container cluster & service running in private subnets with autoscaling.">
+            <rect x="238" y="206" width="156" height="64" rx="8" fill="#07111F" stroke="#FF9900" stroke-width="1.8"/>
+            <text x="316" y="234" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="600" fill="#F3F4F6" text-anchor="middle">ECS Fargate</text>
+            <text x="316" y="250" font-family="JetBrains Mono, monospace" font-size="8" fill="#9CA3AF" text-anchor="middle">Private + Autoscaling</text>
+          </g>
+
+          <g class="arch-node-group" tabindex="0" data-tip-title="Flask App (/health)" data-tip-desc="Containerized Python Flask microservice exposing a /health probe for zero-downtime swaps.">
+            <rect x="434" y="206" width="138" height="64" rx="8" fill="rgba(16,185,129,0.08)" stroke="#10B981" stroke-width="1.8"/>
+            <text x="503" y="234" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="600" fill="#10B981" text-anchor="middle">Flask App</text>
+            <text x="503" y="250" font-family="JetBrains Mono, monospace" font-size="8" fill="#9CA3AF" text-anchor="middle">GET /health</text>
+          </g>
+
+          <g class="arch-node-group" tabindex="0" data-tip-title="CloudWatch Logs" data-tip-desc="Centralized container logs, metrics, and alarms monitoring task health and latency.">
+            <rect x="610" y="206" width="118" height="64" rx="8" fill="#07111F" stroke="#8B5CF6" stroke-width="1.8"/>
+            <text x="669" y="234" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="600" fill="#F3F4F6" text-anchor="middle">CloudWatch</text>
+            <text x="669" y="250" font-family="JetBrains Mono, monospace" font-size="8" fill="#9CA3AF" text-anchor="middle">Logs &amp; Alarms</text>
+          </g>
+
+          <rect x="36" y="302" width="160" height="44" rx="7" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.1)"/>
+          <text x="116" y="328" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#9CA3AF" text-anchor="middle">Terraform IaC</text>
+
+          <rect x="214" y="302" width="164" height="44" rx="7" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.1)"/>
+          <text x="296" y="328" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#9CA3AF" text-anchor="middle">Public &amp; Private Subnets</text>
+
+          <rect x="396" y="302" width="164" height="44" rx="7" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.1)"/>
+          <text x="478" y="328" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#9CA3AF" text-anchor="middle">Security Groups</text>
+
+          <rect x="578" y="302" width="150" height="44" rx="7" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.1)"/>
+          <text x="653" y="328" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#9CA3AF" text-anchor="middle">Multi-AZ VPC</text>
+        </svg>
+      `
+    },
+    terraform: {
+      title: 'AWS Infrastructure Provisioning — Terraform',
+      sub: 'Declarative HCL configuration managing the full EC2 lifecycle from init to apply, verify, and destroy.',
+      asset: 'assets/architecture/terraform-tier1-aws-project.svg',
+      consoleTitle: '// TERRAFORM_CLI_STREAM',
+      prompt: '> terraform apply -auto-approve',
+      target: 'AWS PROVIDER // EC2 INSTANCE',
+      health: 'STATE SYNCED // 0 DRIFT',
+      logs: [
+        'terraform init: initialized AWS provider plugin',
+        'terraform validate: Success! The configuration is valid.',
+        'terraform plan: Plan: 1 to add, 0 to change, 0 to destroy.',
+        'aws_instance.app: Creating EC2 instance...',
+        'aws_instance.app: Creation complete after 32s',
+        'Verify: EC2 instance running & reachable',
+        'Lifecycle ready: terraform destroy cleans up all resources'
+      ],
+      svg: () => `
+        <svg class="arch-inline-svg" viewBox="0 0 760 320" role="img" aria-label="Terraform AWS EC2 provisioning interactive diagram">
+          <rect x="462" y="42" width="276" height="122" rx="10" fill="rgba(255,153,0,0.03)" stroke="rgba(255,153,0,0.38)" stroke-dasharray="5 4"/>
+          <text x="478" y="60" font-family="JetBrains Mono, monospace" font-size="9" fill="#FF9900" letter-spacing="0.08em">AWS INFRASTRUCTURE</text>
+
+          <path class="arch-draw-line" d="M 140 112 L 176 112" stroke="#06B6D4" stroke-width="2" fill="none"/>
+          <path class="arch-draw-line" d="M 294 112 L 328 112" stroke="#8B5CF6" stroke-width="2" fill="none"/>
+          <path class="arch-draw-line" d="M 442 112 L 478 112" stroke="#3B82F6" stroke-width="2" fill="none"/>
+          <path class="arch-draw-line" d="M 590 112 L 616 112" stroke="#FF9900" stroke-width="2" fill="none"/>
+
+          ${pulse('M 80 112 L 670 112', '#8B5CF6', '4.2s')}
+
+          <g class="arch-node-group" tabindex="0" data-tip-title="Developer" data-tip-desc="Authors declarative HCL files defining the desired AWS EC2 infrastructure state.">
+            <rect x="22" y="82" width="118" height="60" rx="8" fill="#07111F" stroke="#06B6D4" stroke-width="1.8"/>
+            <text x="81" y="109" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="600" fill="#F3F4F6" text-anchor="middle">Developer</text>
+            <text x="81" y="125" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#9CA3AF" text-anchor="middle">HCL Config</text>
+          </g>
+
+          <g class="arch-node-group" tabindex="0" data-tip-title="Terraform CLI" data-tip-desc="Orchestrates init, validate, plan, apply, and destroy operations against state.">
+            <rect x="176" y="82" width="118" height="60" rx="8" fill="#07111F" stroke="#8B5CF6" stroke-width="1.8"/>
+            <text x="235" y="109" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="600" fill="#F3F4F6" text-anchor="middle">Terraform CLI</text>
+            <text x="235" y="125" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#9CA3AF" text-anchor="middle">IaC Engine</text>
+          </g>
+
+          <g class="arch-node-group" tabindex="0" data-tip-title="AWS Provider" data-tip-desc="Translates HCL declarations into authenticated AWS EC2 API calls.">
+            <rect x="328" y="82" width="114" height="60" rx="8" fill="#07111F" stroke="#3B82F6" stroke-width="1.8"/>
+            <text x="385" y="109" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="600" fill="#F3F4F6" text-anchor="middle">AWS Provider</text>
+            <text x="385" y="125" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#9CA3AF" text-anchor="middle">API Plugin</text>
+          </g>
+
+          <g class="arch-node-group" tabindex="0" data-tip-title="AWS Infrastructure" data-tip-desc="Target AWS region hosting the provisioned compute resources and state metadata.">
+            <rect x="478" y="84" width="112" height="58" rx="8" fill="#07111F" stroke="#FF9900" stroke-width="1.8"/>
+            <text x="534" y="110" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="600" fill="#F3F4F6" text-anchor="middle">AWS Cloud</text>
+            <text x="534" y="126" font-family="JetBrains Mono, monospace" font-size="8" fill="#9CA3AF" text-anchor="middle">Target Region</text>
+          </g>
+
+          <g class="arch-node-group" tabindex="0" data-tip-title="EC2 Instance" data-tip-desc="Compute instance created, verified, and cleanly torn down via Terraform.">
+            <rect x="616" y="84" width="106" height="58" rx="8" fill="rgba(16,185,129,0.08)" stroke="#10B981" stroke-width="1.8"/>
+            <text x="669" y="110" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="600" fill="#10B981" text-anchor="middle">EC2 Node</text>
+            <text x="669" y="126" font-family="JetBrains Mono, monospace" font-size="8" fill="#9CA3AF" text-anchor="middle">Managed VM</text>
+          </g>
+
+          <rect x="22" y="198" width="716" height="92" rx="10" fill="rgba(255,255,255,0.015)" stroke="rgba(255,255,255,0.08)"/>
+          <text x="40" y="220" font-family="JetBrains Mono, monospace" font-size="9" fill="#06B6D4" letter-spacing="0.08em">TERRAFORM WORKFLOW LIFECYCLE</text>
+
+          ${[
+            { x: 40, label: 'init', c: '#8B5CF6' },
+            { x: 156, label: 'validate', c: '#8B5CF6' },
+            { x: 272, label: 'plan', c: '#3B82F6' },
+            { x: 388, label: 'apply', c: '#10B981' },
+            { x: 504, label: 'verify', c: '#06B6D4' },
+            { x: 620, label: 'destroy', c: '#FF9900' }
+          ].map((s, i) => `
+            <rect x="${s.x}" y="236" width="98" height="36" rx="7" fill="rgba(7,17,31,0.9)" stroke="${s.c}" stroke-width="1.4"/>
+            <text x="${s.x + 49}" y="258" font-family="JetBrains Mono, monospace" font-size="10" fill="#F3F4F6" text-anchor="middle">${s.label}</text>
+            ${i < 5 ? `<path class="arch-draw-line" d="M ${s.x + 98} 254 L ${s.x + 116} 254" stroke="#06B6D4" stroke-width="1.5" fill="none"/>` : ''}
+          `).join('')}
+        </svg>
+      `
+    }
+  };
+
+  let activeKey = 'reference';
+  let logTimer = null;
+
+  function clearLogTimer() {
+    if (logTimer) {
+      clearInterval(logTimer);
+      logTimer = null;
+    }
+  }
+
+  function streamLogs(lines) {
+    clearLogTimer();
+    if (!archLogs) return;
+    archLogs.innerHTML = '';
+    if (reduceMotion) {
+      lines.forEach(txt => {
+        const div = document.createElement('div');
+        div.className = 'log-line success';
+        div.textContent = `[OK] ${txt}`;
+        archLogs.appendChild(div);
+      });
+      return;
+    }
+    let idx = 0;
+    function pushNext() {
+      if (idx >= lines.length) {
+        clearLogTimer();
+        return;
+      }
+      const prev = archLogs.querySelector('.log-line.active');
+      if (prev) {
+        prev.classList.remove('active');
+        prev.classList.add('success');
+      }
+      const div = document.createElement('div');
+      div.className = 'log-line active';
+      div.textContent = `[OK] ${lines[idx]}`;
+      archLogs.appendChild(div);
+      archLogs.scrollTop = archLogs.scrollHeight;
+      idx++;
+    }
+    pushNext();
+    logTimer = setInterval(pushNext, 420);
+  }
+
+  function bindNodeTooltips() {
+    if (!tooltip) return;
+    stage.querySelectorAll('.arch-node-group').forEach(node => {
+      function show() {
+        const title = node.dataset.tipTitle || '';
+        const desc = node.dataset.tipDesc || '';
+        tooltip.innerHTML = `<strong>${title}</strong>${desc}`;
+        tooltip.hidden = false;
+        const stageRect = stage.getBoundingClientRect();
+        const nodeRect = node.getBoundingClientRect();
+        const left = Math.min(
+          Math.max(8, nodeRect.left - stageRect.left + stage.scrollLeft + nodeRect.width / 2 - 120),
+          Math.max(8, stage.scrollWidth - 268)
+        );
+        const top = (nodeRect.top - stageRect.top > 90)
+          ? nodeRect.top - stageRect.top - 72
+          : nodeRect.bottom - stageRect.top + 8;
+        tooltip.style.left = `${left}px`;
+        tooltip.style.top = `${Math.max(8, top)}px`;
+      }
+      function hide() {
+        tooltip.hidden = true;
+      }
+      node.addEventListener('mouseenter', show);
+      node.addEventListener('focus', show);
+      node.addEventListener('mouseleave', hide);
+      node.addEventListener('blur', hide);
+    });
+  }
+
+  function animateInlineSvg() {
+    if (!gsapReady || reduceMotion) return;
+    stage.querySelectorAll('.arch-draw-line').forEach(path => {
+      try {
+        const len = path.getTotalLength();
+        gsap.fromTo(path,
+          { strokeDasharray: len, strokeDashoffset: len },
+          { strokeDashoffset: 0, duration: 0.9, ease: 'power2.out' }
+        );
+      } catch (e) {}
+    });
+    const nodes = stage.querySelectorAll('.arch-node-group');
+    if (nodes.length) {
+      gsap.fromTo(nodes,
+        { opacity: 0, scale: 0.92, transformOrigin: 'center center' },
+        { opacity: 1, scale: 1, duration: 0.45, stagger: 0.06, ease: 'back.out(1.4)', clearProps: 'transform,opacity' }
+      );
+    }
+  }
+
+  function activateArchTab(key) {
+    activeKey = key;
+    tabs.forEach(btn => {
+      const isMatch = btn.dataset.archTab === key;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-selected', String(isMatch));
+    });
+
+    if (tooltip) tooltip.hidden = true;
+
+    if (key === 'reference') {
+      projView.hidden = true;
+      refView.hidden = false;
+      if (splitLayout) splitLayout.classList.remove('arch-wide');
+      if (consoleTitle) consoleTitle.textContent = '// REQUEST_DIAGNOSTICS';
+      if (consolePrompt) consolePrompt.textContent = '> tail -f /var/log/nginx/access.log';
+      if (consoleTarget) consoleTarget.textContent = 'AWS ALB // AUTO-SCALE';
+      if (consoleHealth) consoleHealth.textContent = '100% OK // STABLE';
+      streamLogs(archStages.map(s => s.log));
+      if (gsapReady && !reduceMotion) {
+        gsap.fromTo(refView, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out', clearProps: 'transform,opacity' });
+      }
+      return;
+    }
+
+    const data = archProjects[key];
+    if (!data) return;
+    refView.hidden = true;
+    projView.hidden = false;
+    if (splitLayout) splitLayout.classList.add('arch-wide');
+    if (projTitle) projTitle.textContent = data.title;
+    if (projSub) projSub.textContent = data.sub;
+    if (exportImg) {
+      exportImg.src = data.asset;
+      exportImg.alt = `${data.title} exported architecture diagram`;
+    }
+    if (exportPath) exportPath.textContent = data.asset;
+    if (consoleTitle) consoleTitle.textContent = data.consoleTitle;
+    if (consolePrompt) consolePrompt.textContent = data.prompt;
+    if (consoleTarget) consoleTarget.textContent = data.target;
+    if (consoleHealth) consoleHealth.textContent = data.health;
+
+    // Keep tooltip element alive while replacing SVG
+    const oldSvg = stage.querySelector('svg');
+    if (oldSvg) oldSvg.remove();
+    stage.insertAdjacentHTML('afterbegin', data.svg());
+    bindNodeTooltips();
+    streamLogs(data.logs);
+
+    if (gsapReady && !reduceMotion) {
+      gsap.fromTo(projView, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out', clearProps: 'transform,opacity' });
+    }
+    animateInlineSvg();
+  }
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => activateArchTab(btn.dataset.archTab));
+  });
+
+  // Project card "View Architecture" buttons -> Lenis scroll + activate tab
+  document.querySelectorAll('[data-view-arch]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetTab = btn.dataset.viewArch;
+      const archSection = document.getElementById('architecture');
+      if (archSection) {
+        if (lenis) lenis.scrollTo(archSection, { offset: -20 });
+        else archSection.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+      activateArchTab(targetTab);
+    });
+  });
+
+  // Accessible fullscreen architecture lightbox
+  const lightbox = document.getElementById('arch-lightbox');
+  const lbImg = document.getElementById('arch-lightbox-img');
+  const lbTitle = document.getElementById('arch-lightbox-title');
+  const lbDownload = document.getElementById('arch-lightbox-download');
+  const lbOpen = document.getElementById('arch-lightbox-open');
+  const lbDialog = lightbox ? lightbox.querySelector('.arch-lightbox-dialog') : null;
+  const lbBackdrop = lightbox ? lightbox.querySelector('.resume-modal-backdrop') : null;
+  const lbClose = lightbox ? lightbox.querySelector('.resume-modal-close') : null;
+  let lastLbTrigger = null;
+
+  function openLightbox(triggerEl) {
+    if (!lightbox || lightboxOpen) return;
+    const data = archProjects[activeKey];
+    if (!data) return;
+    lightboxOpen = true;
+    lastLbTrigger = triggerEl || document.activeElement;
+    if (lbImg) {
+      lbImg.src = data.asset;
+      lbImg.alt = `${data.title} fullscreen architecture diagram`;
+    }
+    if (lbTitle) lbTitle.textContent = data.title;
+    if (lbDownload) lbDownload.href = data.asset;
+    if (lbOpen) lbOpen.href = data.asset;
+
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (lenis) lenis.stop();
+
+    if (gsapReady && !reduceMotion) {
+      gsap.killTweensOf([lbBackdrop, lbDialog]);
+      gsap.fromTo(lbBackdrop, { opacity: 0 }, { opacity: 1, duration: 0.22, ease: 'power2.out' });
+      gsap.fromTo(lbDialog, { opacity: 0, scale: 0.94, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: 'power3.out' });
+    }
+    setTimeout(() => { if (lbClose) lbClose.focus(); }, 30);
+  }
+
+  function closeLightbox() {
+    if (!lightbox || !lightboxOpen) return;
+    const finish = () => {
+      lightbox.hidden = true;
+      document.body.style.overflow = '';
+      lightboxOpen = false;
+      if (lenis && !drawerOpen && !resumeModalOpen) lenis.start();
+      if (lastLbTrigger && typeof lastLbTrigger.focus === 'function') lastLbTrigger.focus();
+    };
+    if (gsapReady && !reduceMotion) {
+      gsap.killTweensOf([lbBackdrop, lbDialog]);
+      gsap.to(lbBackdrop, { opacity: 0, duration: 0.18, ease: 'power2.in' });
+      gsap.to(lbDialog, { opacity: 0, scale: 0.96, duration: 0.2, ease: 'power2.in', onComplete: finish });
+    } else {
+      finish();
+    }
+  }
+
+  const openLbBtn = document.getElementById('arch-open-lightbox');
+  const exportTrigger = document.getElementById('arch-export-trigger');
+  if (openLbBtn) openLbBtn.addEventListener('click', () => openLightbox(openLbBtn));
+  if (exportTrigger) exportTrigger.addEventListener('click', () => openLightbox(exportTrigger));
+  if (lightbox) {
+    lightbox.querySelectorAll('[data-close-lightbox]').forEach(el => {
+      el.addEventListener('click', closeLightbox);
+    });
+  }
+
+  document.addEventListener('keydown', e => {
+    if (!lightboxOpen) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeLightbox();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusable = Array.from(lightbox.querySelectorAll('a[href], button:not([disabled])')).filter(el => el.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+})();

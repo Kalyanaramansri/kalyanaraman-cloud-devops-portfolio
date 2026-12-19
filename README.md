@@ -17,6 +17,9 @@ Built with plain HTML, CSS and JavaScript. There is no build step, so it can be 
 
 | Project | Repository |
 | --- | --- |
+| Jenkins GitHub Webhook CI/CD | [jenkins-github-webhook-cicd](https://github.com/Kalyanaramansri/jenkins-github-webhook-cicd) |
+| AWS ECS Fargate Production CI/CD | [aws-ecs-production-cicd](https://github.com/Kalyanaramansri/aws-ecs-production-cicd) |
+| AWS Infrastructure Provisioning — Terraform | [terraform-tier1-aws-project](https://github.com/Kalyanaramansri/terraform-tier1-aws-project) |
 | AWS Employee Management Portal | [aws-employee-management-portal](https://github.com/Kalyanaramansri/aws-employee-management-portal) |
 | AWS Portfolio Project | [aws-portfolio-proj](https://github.com/Kalyanaramansri/aws-portfolio-proj) |
 | Product Comparison | [Product-Comparison](https://github.com/Kalyanaramansri/Product-Comparison) |
@@ -60,7 +63,7 @@ The site is deployed on [Vercel](https://vercel.com), which rebuilds it automati
 
 - GitHub: https://github.com/Kalyanaramansri
 - LinkedIn: https://www.linkedin.com/in/kalyanaraman-s-cloud
-- Email: kalyanaramansri6@gmail.com
+- Email: kalyanaramansanthanraj@gmail.com
 
 ## License
 

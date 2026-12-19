@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" role="img" aria-labelledby="title-ecs desc-ecs">
+  <title id="title-ecs">AWS ECS Fargate Production CI/CD Architecture</title>
+  <desc id="desc-ecs">GitHub push triggers GitHub Actions to build a Docker image, authenticate via AWS OIDC to an IAM Role, push to Amazon ECR, and deploy to an ECS Fargate Service behind an Application Load Balancer serving a Flask /health endpoint inside a multi-AZ VPC with CloudWatch Logs.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#030712"/>
+      <stop offset="100%" stop-color="#07111F"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#06B6D4"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FF9900"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <style>
+      .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+      .disp { font-family: 'Space Grotesk', system-ui, sans-serif; }
+      .title { fill: #F3F4F6; font-size: 20px; font-weight: 700; }
+      .subtitle { fill: #9CA3AF; font-size: 11px; letter-spacing: 0.08em; }
+      .lbl { fill: #F3F4F6; font-size: 11.5px; font-weight: 600; text-anchor: middle; }
+      .sub { fill: #9CA3AF; font-size: 9px; text-anchor: middle; }
+      .zone-lbl { fill: #FF9900; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; }
+      .node { fill: #07111F; stroke-width: 1.8; }
+    </style>
+  </defs>
+
+  <rect width="920" height="560" rx="16" fill="url(#bg)"/>
+  <g stroke="rgba(255,255,255,0.03)" stroke-width="1">
+    <path d="M0 112 H920 M0 224 H920 M0 336 H920 M0 448 H920 M153 0 V560 M306 0 V560 M460 0 V560 M613 0 V560 M766 0 V560"/>
+  </g>
+
+  <!-- Header -->
+  <text x="40" y="46" class="disp title">AWS ECS Fargate Production CI/CD</text>
+  <text x="40" y="66" class="mono subtitle">GITHUB ACTIONS + OIDC + ECR + ECS FARGATE + ALB + CLOUDWATCH</text>
+  <rect x="744" y="28" width="136" height="26" rx="13" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.35)"/>
+  <circle cx="762" cy="41" r="4" fill="#10B981"/>
+  <text x="820" y="45" class="mono" font-size="10" fill="#10B981" text-anchor="middle">ACTIVE DEPLOY</text>
+
+  <!-- CI/CD Zone -->
+  <rect x="34" y="96" width="852" height="122" rx="12" fill="rgba(139,92,246,0.03)" stroke="rgba(139,92,246,0.35)" stroke-dasharray="6 5"/>
+  <text x="52" y="116" class="mono" font-size="10" font-weight="600" fill="#8B5CF6" letter-spacing="0.08em">CI/CD WORKFLOW // KEYLESS OIDC AUTHENTICATION</text>
+
+  <!-- Row 1 Connectors -->
+  <line x1="168" y1="164" x2="202" y2="164" stroke="#06B6D4" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <line x1="336" y1="164" x2="370" y2="164" stroke="#8B5CF6" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <line x1="510" y1="164" x2="544" y2="164" stroke="#8B5CF6" stroke-width="2" marker-end="url(#arrowOrange)"/>
+  <line x1="684" y1="164" x2="718" y2="164" stroke="#FF9900" stroke-width="2" marker-end="url(#arrowOrange)"/>
+
+  <!-- Row 1 Nodes -->
+  <rect x="52" y="134" width="116" height="60" rx="9" class="node" stroke="#06B6D4"/>
+  <text x="110" y="160" class="disp lbl">Developer</text>
+  <text x="110" y="177" class="mono sub">GitHub Push</text>
+
+  <rect x="204" y="134" width="132" height="60" rx="9" class="node" stroke="#8B5CF6"/>
+  <text x="270" y="160" class="disp lbl">GitHub Actions</text>
+  <text x="270" y="177" class="mono sub">CI Build &amp; Validate</text>
+
+  <rect x="372" y="134" width="138" height="60" rx="9" class="node" stroke="#8B5CF6"/>
+  <text x="441" y="160" class="disp lbl">Docker Build</text>
+  <text x="441" y="177" class="mono sub">Container Checks</text>
+
+  <rect x="546" y="134" width="138" height="60" rx="9" class="node" stroke="#FF9900"/>
+  <text x="615" y="160" class="disp lbl">AWS OIDC</text>
+  <text x="615" y="177" class="mono sub">IAM Role Assume</text>
+
+  <rect x="720" y="134" width="144" height="60" rx="9" class="node" stroke="#FF9900"/>
+  <text x="792" y="160" class="disp lbl">Amazon ECR</text>
+  <text x="792" y="177" class="mono sub">Image Registry</text>
+
+  <!-- AWS VPC Zone -->
+  <rect x="34" y="248" width="852" height="252" rx="14" fill="rgba(255,153,0,0.03)" stroke="rgba(255,153,0,0.4)" stroke-dasharray="6 5"/>
+  <text x="52" y="270" class="mono zone-lbl">AWS VPC (MULTI-AZ) // PUBLIC &amp; PRIVATE SUBNETS // SECURITY GROUPS</text>
+
+  <!-- Pull image from ECR into ECS -->
+  <path d="M 792 194 V 230 H 500 V 296" fill="none" stroke="#FF9900" stroke-width="2" marker-end="url(#arrowOrange)"/>
+  <text x="646" y="224" class="mono" font-size="9" fill="#FF9900" text-anchor="middle">pull container image</text>
+
+  <!-- Public Subnet Box -->
+  <rect x="56" y="294" width="196" height="114" rx="10" fill="rgba(59,130,246,0.04)" stroke="rgba(59,130,246,0.35)"/>
+  <text x="154" y="314" class="mono" font-size="9" fill="#3B82F6" text-anchor="middle">PUBLIC SUBNET</text>
+  <rect x="76" y="328" width="156" height="64" rx="9" class="node" stroke="#3B82F6"/>
+  <text x="154" y="356" class="disp lbl">Application LB</text>
+  <text x="154" y="373" class="mono sub">HTTP/HTTPS Ingress</text>
+
+  <!-- Private Subnet Box -->
+  <rect x="284" y="294" width="400" height="114" rx="10" fill="rgba(6,182,212,0.04)" stroke="rgba(6,182,212,0.35)"/>
+  <text x="484" y="314" class="mono" font-size="9" fill="#06B6D4" text-anchor="middle">PRIVATE SUBNET // ECS FARGATE CLUSTER</text>
+
+  <rect x="304" y="328" width="160" height="64" rx="9" class="node" stroke="#FF9900"/>
+  <text x="384" y="356" class="disp lbl">ECS Service</text>
+  <text x="384" y="373" class="mono sub">Fargate + Autoscaling</text>
+
+  <rect x="504" y="328" width="160" height="64" rx="9" fill="rgba(16,185,129,0.08)" stroke="#10B981" stroke-width="1.8"/>
+  <text x="584" y="356" class="disp lbl" fill="#10B981">Flask App</text>
+  <text x="584" y="373" class="mono sub">GET /health (200 OK)</text>
+
+  <!-- Observability Box -->
+  <rect x="716" y="294" width="148" height="114" rx="10" fill="rgba(139,92,246,0.04)" stroke="rgba(139,92,246,0.35)"/>
+  <text x="790" y="314" class="mono" font-size="9" fill="#8B5CF6" text-anchor="middle">OBSERVABILITY</text>
+  <rect x="732" y="328" width="116" height="64" rx="9" class="node" stroke="#8B5CF6"/>
+  <text x="790" y="356" class="disp lbl">CloudWatch</text>
+  <text x="790" y="373" class="mono sub">Logs &amp; Alarms</text>
+
+  <!-- VPC Connectors -->
+  <line x1="232" y1="360" x2="302" y2="360" stroke="#06B6D4" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <line x1="464" y1="360" x2="502" y2="360" stroke="#10B981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <line x1="664" y1="360" x2="730" y2="360" stroke="#8B5CF6" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrowCyan)"/>
+
+  <!-- Supporting Badges -->
+  <rect x="56" y="432" width="190" height="44" rx="8" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)"/>
+  <text x="151" y="458" class="mono" font-size="10" fill="#9CA3AF" text-anchor="middle">Terraform IaC Modules</text>
+
+  <rect x="268" y="432" width="190" height="44" rx="8" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)"/>
+  <text x="363" y="458" class="mono" font-size="10" fill="#9CA3AF" text-anchor="middle">Security Groups (Least Priv)</text>
+
+  <rect x="480" y="432" width="190" height="44" rx="8" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)"/>
+  <text x="575" y="458" class="mono" font-size="10" fill="#9CA3AF" text-anchor="middle">Multi-AZ Availability</text>
+
+  <rect x="692" y="432" width="172" height="44" rx="8" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)"/>
+  <text x="778" y="458" class="mono" font-size="10" fill="#9CA3AF" text-anchor="middle">Target Auto Scaling</text>
+
+  <!-- Footer -->
+  <text x="40" y="534" class="mono" font-size="10" fill="#4B5563">github.com/Kalyanaramansri/aws-ecs-production-cicd</text>
+  <text x="880" y="534" class="mono" font-size="10" fill="#4B5563" text-anchor="end">STACK: TERRAFORM • GITHUB ACTIONS • OIDC • ECR • ECS • FLASK</text>
+</svg>
